@@ -311,12 +311,58 @@ body.lite .title{clip-path:none}
 .bigring::before{content:"";position:absolute;inset:-12px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 55%,rgba(255,207,110,.9) 75%,rgba(62,230,196,.9) 85%,transparent 100%);-webkit-mask:radial-gradient(circle,transparent 0 calc(50% - 6px),#000 calc(50% - 5px));mask:radial-gradient(circle,transparent 0 calc(50% - 6px),#000 calc(50% - 5px));animation:spin 3s linear infinite;pointer-events:none}
 body.lite .bigring::before{display:none}
 #fxCanvas{position:fixed;inset:0;pointer-events:none;z-index:80}
+/* ================= 🖼 IMAGES + THEMES ================= */
+body[data-theme="aurora"]{--bg:#0a0620;--panel:#1a1240;--panel2:#241a55;--gold:#d4c4ff;--gold2:#9d8cff;--teal:#5ff3d6;--violet:#ff8ad8}
+body[data-theme="sakura"]{--bg:#1a0912;--panel:#2b1122;--panel2:#3b1830;--gold:#ffc6da;--gold2:#ff7eab;--teal:#ffd9a0;--violet:#c58bff}
+body[data-theme="ocean"]{--bg:#03111e;--panel:#0b2236;--panel2:#123049;--gold:#8fe6ff;--gold2:#38aeff;--teal:#5ff3d6;--violet:#6f8bff}
+body[data-theme="emerald"]{--bg:#03140f;--panel:#0b2a20;--panel2:#11392b;--gold:#c2f5a0;--gold2:#4fd18b;--teal:#ffe08a;--violet:#5fd3c4}
+body[data-theme]:not([data-theme="midnight"]){background:radial-gradient(900px 520px at 8% -8%,color-mix(in srgb,var(--gold2) 30%,transparent),transparent 60%),radial-gradient(800px 500px at 108% 8%,color-mix(in srgb,var(--teal) 18%,transparent),transparent 60%),var(--bg);background-attachment:fixed}
+.bgimg{position:fixed;inset:0;z-index:-2;background-size:cover;background-position:center;opacity:0;transition:opacity .9s}
+.bgimg.on{opacity:1}
+.bgimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 72%,transparent),color-mix(in srgb,var(--bg) 92%,transparent))}
+.banner{position:relative;border-radius:var(--r);overflow:hidden;margin-bottom:14px;aspect-ratio:16/5;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.4);display:none;background:var(--panel)}
+.banner.on{display:block;animation:upin .7s ease both}
+.banner img{width:100%;height:100%;object-fit:cover;display:block;animation:kb 24s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.12) translate(-2%,-1%)}}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.45));pointer-events:none}
+.banner::before{content:"";position:absolute;top:0;left:-60%;width:35%;height:100%;z-index:2;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-20deg);animation:btnsh 6s ease-in-out infinite;pointer-events:none}
+body.lite .banner img,body.lite .banner::before{animation:none}
+body.lite .banner::before{display:none}
+.brand img.logo{width:34px;height:34px;border-radius:10px;object-fit:contain;background:rgba(255,255,255,.06);padding:2px}
+.sp-ring b img{width:62%;height:62%;object-fit:contain;border-radius:18px}
+.qimg{display:block;max-width:100%;max-height:min(38vh,320px);margin:0 auto 18px;border-radius:16px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.35);background:#0b1130;animation:popin .5s cubic-bezier(.2,1.3,.4,1) both;cursor:zoom-in}
+.rv img{max-width:220px;max-height:140px;border-radius:10px;display:block;margin:6px 0}
+.rescard{position:relative}
+.resimg{position:absolute;top:-26px;right:-8px;width:clamp(86px,16vw,130px);height:auto;filter:drop-shadow(0 12px 24px rgba(0,0,0,.5));animation:stick .9s cubic-bezier(.2,1.6,.4,1) .6s both;pointer-events:none;z-index:3}
+@keyframes stick{from{transform:scale(0) rotate(-30deg);opacity:0}to{transform:rotate(8deg)}}
+.zoom{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.88);display:none;place-items:center;padding:20px;cursor:zoom-out}
+.zoom.on{display:grid;animation:fade .2s}
+.zoom img{max-width:100%;max-height:100%;border-radius:12px}
+.themes{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 18px}
+.th{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;background:var(--panel2);border:2px solid var(--line);font-weight:800;font-size:14px}
+.th.on{border-color:var(--gold)}
+.th i{width:22px;height:22px;border-radius:50%;display:block}
+.imgslots{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-bottom:18px}
+.slot{padding:14px;border-radius:16px;background:var(--panel2);border:1px solid var(--line)}
+.slot b{font-size:15px}
+.slot .hint{font-size:12px;color:var(--mute)}
+.slot .pv{aspect-ratio:16/9;border-radius:12px;background:#0b1130 center/contain no-repeat;display:grid;place-items:center;color:var(--mute);font-size:13px;margin:10px 0;border:1px dashed var(--line)}
+.slot .row,.qir .row{display:flex;gap:6px;flex-wrap:wrap}
+.urlin{flex:1;min-width:0;padding:8px 10px;border-radius:10px;background:#0b1130;border:1px solid var(--line);color:var(--ink);font-size:13px}
+.qirs{max-height:60vh;overflow:auto;border:1px solid var(--line);border-radius:14px}
+.qir{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
+.qir .tn{width:64px;height:48px;border-radius:10px;background:#0b1130 center/cover no-repeat;display:grid;place-items:center;font-size:18px;color:var(--mute)}
+.qir .qt{font-size:13px;margin-bottom:6px}
+.qir .qt b{color:var(--gold)}
+.upbusy{opacity:.5;pointer-events:none}
 @media (max-width:720px){.clock3d{max-width:230px;order:-1}.ochip{font-size:11px;width:96px;margin-left:-48px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.title,.sp-title{clip-path:none!important}}
 </style>
 </head>
 <body>
+<div class="bgimg" id="bgImg"></div>
 <div class="aurora"><i></i><i></i><i></i></div>
+<div class="zoom" id="zoom"><img alt=""></div>
 <div class="motes" id="motes"></div>
 <div id="splash"><div class="sp-in">
   <div class="sp-ring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="95" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="6"/><circle class="arc" cx="100" cy="100" r="95" fill="none" stroke="url(#spg)" stroke-width="6" stroke-linecap="round"/><defs><linearGradient id="spg"><stop offset="0" stop-color="#ffcf6e"/><stop offset=".5" stop-color="#ff9db5"/><stop offset="1" stop-color="#3ee6c4"/></linearGradient></defs></svg><b>⏳</b></div>
@@ -328,7 +374,7 @@ body.lite .bigring::before{display:none}
 <div id="lvBanner"></div>
 <div class="wrap">
   <div class="topbar">
-    <div class="brand"><span class="dot"></span>PERFECT CLOCK · PRETEST</div>
+    <div class="brand"><img class="logo" id="logoImg" alt="" style="display:none"><span class="dot" id="brandDot"></span>PERFECT CLOCK · PRETEST</div>
     <div class="tctl">
       <button class="ibtn" id="sndBtn" title="เสียง">🔊</button>
       <button class="ibtn" id="fxBtn" title="เอฟเฟกต์">✨</button>
@@ -338,6 +384,7 @@ body.lite .bigring::before{display:none}
 
   <!-- HOME -->
   <section id="scr-home" class="screen on">
+    <div class="banner" id="banner"><img id="bannerImg" alt=""></div>
     <div class="card hero">
       <div>
         <div class="eyebrow">Pretest · ม.6</div>
@@ -419,6 +466,7 @@ body.lite .bigring::before{display:none}
     <div class="lvbar"><div><i id="lvE" style="background:#35d49a"></i></div><div><i id="lvM" style="background:#ffcf6e"></i></div><div><i id="lvH" style="background:#ff6f91"></i></div></div>
     <div class="qwrap"><div class="card qcard" id="qcard">
       <div class="qnum" id="qNum"></div>
+      <img class="qimg" id="qImg" alt="" style="display:none">
       <div class="qtext" id="qText"></div>
       <div class="opts" id="opts"></div>
       <div class="qnav">
@@ -431,7 +479,8 @@ body.lite .bigring::before{display:none}
 
   <!-- RESULT -->
   <section id="scr-result" class="screen">
-    <div class="card">
+    <div class="card rescard">
+      <img class="resimg" id="resImg" alt="" style="display:none">
       <div class="rhero">
         <div class="bigring">
           <svg viewBox="0 0 170 170"><circle cx="85" cy="85" r="74" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="12"/><circle id="resArc" cx="85" cy="85" r="74" fill="none" stroke="url(#gg2)" stroke-width="12" stroke-linecap="round" stroke-dasharray="464.96" stroke-dashoffset="464.96" style="transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)"/><defs><linearGradient id="gg2"><stop offset="0" stop-color="#ffcf6e"/><stop offset="1" stop-color="#3ee6c4"/></linearGradient></defs></svg>
@@ -471,6 +520,7 @@ body.lite .bigring::before{display:none}
       <div class="tabs">
         <button class="tab on" data-tab="live">📊 ผลสอบสด</button>
         <button class="tab" data-tab="roster">👥 รายชื่อนักเรียน</button>
+        <button class="tab" data-tab="img">🖼 รูปภาพ & ธีม</button>
         <button class="tab" data-tab="set">⚙️ ตั้งค่า</button>
       </div>
 
@@ -506,6 +556,18 @@ body.lite .bigring::before{display:none}
           <span style="flex:1"></span>
           <button class="btn gold sm" id="rosterSave">💾 บันทึกรายชื่อ</button>
         </div>
+      </div>
+
+      <div class="apanel" id="ap-img">
+        <b>🎨 ธีมสี</b>
+        <div class="themes" id="themes"></div>
+        <b>🖼 รูปตกแต่งเว็บ</b>
+        <div class="note">📁 อัปโหลดจากเครื่อง (iPad/Chromebook/มือถือ) — ระบบย่อขนาดให้อัตโนมัติและเก็บใน Google Drive ของครู · หรือ 🔗 วางลิงก์รูป เช่น postimg (ใช้ “Direct link” ที่ลงท้าย .jpg/.png) หรือลิงก์แชร์ Google Drive ก็ได้</div>
+        <div class="imgslots" id="imgSlots"></div>
+        <div class="sectitle" style="margin-bottom:8px"><b>❓ รูปประกอบข้อสอบ (60 ข้อ)</b><input class="urlin" id="qiFilter" placeholder="ค้นหารหัสข้อ/คำในโจทย์" style="max-width:240px"></div>
+        <div class="hint muted" style="font-size:12px;margin-bottom:8px">แนะนำ 1200×675 px (16:9) · รูปจะแสดงเหนือโจทย์ แตะเพื่อขยายได้</div>
+        <div class="qirs" id="qiList"></div>
+        <input type="file" id="imgFile" accept="image/*" style="display:none">
       </div>
 
       <div class="apanel" id="ap-set">
@@ -625,7 +687,7 @@ const LS = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
   del(k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
-const KEY = { SESSION: 'pcp_session_v1', ROSTER: 'pcp_roster_v1', RESULTS: 'pcp_results_v1', SETTINGS: 'pcp_settings_v1', PENDING: 'pcp_pending_v1', CACHE: 'pcp_roster_cache_v1' };
+const KEY = { IMAGES: 'pcp_images_v1', IMGCACHE: 'pcp_img_cache_v1', SESSION: 'pcp_session_v1', ROSTER: 'pcp_roster_v1', RESULTS: 'pcp_results_v1', SETTINGS: 'pcp_settings_v1', PENDING: 'pcp_pending_v1', CACHE: 'pcp_roster_cache_v1' };
 function hashStr(str) { let h = 1779033703 ^ str.length; for (let i = 0; i < str.length; i++) { h = Math.imul(h ^ str.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); } h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return (h ^= h >>> 16) >>> 0; }
 function rng(seed) { let a = seed >>> 0; return function () { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 function shuffle(arr, r) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -746,6 +808,8 @@ function rankOf(p) {
   const sp = document.getElementById('splash');
   let seen = false; try { seen = sessionStorage.getItem('pcp_splash') === '1'; sessionStorage.setItem('pcp_splash', '1'); } catch (e) {}
   if (seen || /[?&]admin=1/.test(location.search)) { sp.remove(); return; }
+  const lg = (LS.get(KEY.IMGCACHE, {}) || {}).logo;
+  if (lg) { const b = sp.querySelector('.sp-ring b'); b.textContent = ''; const im = new Image(); im.alt = ''; im.src = lg; b.appendChild(im); }
   const out = () => { if (!sp.isConnected) return; sp.classList.add('out'); setTimeout(() => sp.remove(), 650); };
   sp.addEventListener('click', out); setTimeout(out, 2600);
 })();
@@ -753,7 +817,7 @@ function rankOf(p) {
 /* ============================== BACKEND ============================== */
 const APP = {
   online: !!CONFIG.GAS_URL,
-  roster: [], settings: { examOpen: true, allowRetake: false, showReview: false },
+  roster: [], settings: { examOpen: true, allowRetake: false, showReview: false, theme: 'midnight' }, images: {},
   room: '', session: null, timerT: null, progT: null, pin: null, pollT: null, liveRows: [], liveSig: ''
 };
 async function gas(action, data) {
@@ -767,7 +831,25 @@ async function gas(action, data) {
   } catch (e) { return { ok: false, error: 'network' }; }
   finally { clearTimeout(to); }
 }
-function localSettings() { return Object.assign({ examOpen: true, allowRetake: false, showReview: false, pin: CONFIG.LOCAL_PIN }, LS.get(KEY.SETTINGS, {})); }
+function localSettings() { return Object.assign({ examOpen: true, allowRetake: false, showReview: false, theme: 'midnight', pin: CONFIG.LOCAL_PIN }, LS.get(KEY.SETTINGS, {})); }
+/* ---------- images & theme ---------- */
+const THEMES = [['midnight', 'Midnight Gold', '#ffcf6e'], ['aurora', 'Aurora', '#9d8cff'], ['sakura', 'Sakura', '#ff7eab'], ['ocean', 'Ocean', '#38aeff'], ['emerald', 'Emerald', '#4fd18b']];
+function setImages(map) { APP.images = map || {}; LS.set(KEY.IMGCACHE, APP.online ? APP.images : {}); applyImages(); }
+function applyImages() {
+  const I = APP.images || {};
+  document.body.dataset.theme = (APP.settings && APP.settings.theme) || 'midnight';
+  const lg = $('#logoImg'); if (I.logo) { if (lg.getAttribute('src') !== I.logo) lg.src = I.logo; lg.style.display = 'block'; $('#brandDot').style.display = 'none'; } else { lg.style.display = 'none'; lg.removeAttribute('src'); $('#brandDot').style.display = ''; }
+  const bn = $('#banner'), bi = $('#bannerImg'); if (I.banner) { if (bi.getAttribute('src') !== I.banner) bi.src = I.banner; bn.classList.add('on'); } else { bn.classList.remove('on'); bi.removeAttribute('src'); }
+  const bg = $('#bgImg'); if (I.bg) { bg.style.backgroundImage = 'url("' + I.bg.replace(/"/g, '%22') + '")'; bg.classList.add('on'); } else { bg.classList.remove('on'); bg.style.backgroundImage = ''; }
+}
+function fixImgUrl(u) {
+  u = String(u || '').trim();
+  let m = /drive\.google\.com\/file\/d\/([\w-]+)/.exec(u) || /drive\.google\.com\/(?:open|uc)\?(?:.*&)?id=([\w-]+)/.exec(u);
+  if (m) return 'https://lh3.googleusercontent.com/d/' + m[1];
+  return u;
+}
+$('#zoom').onclick = () => $('#zoom').classList.remove('on');
+function zoomImg(src) { const z = $('#zoom'); z.querySelector('img').src = src; z.classList.add('on'); }
 function setNetPill(state) {
   const p = $('#netPill');
   if (state === 'on') { p.className = 'pill on'; p.textContent = '● เชื่อมต่อระบบครูแล้ว'; }
@@ -777,6 +859,7 @@ function setNetPill(state) {
 
 async function boot() {
   applyFX();
+  if (APP.online) { APP.images = LS.get(KEY.IMGCACHE, {}); applyImages(); }
   $('#schoolName').textContent = CONFIG.SCHOOL;
   buildClock();
   if (APP.online) {
@@ -784,21 +867,22 @@ async function boot() {
     const r = await gas('init');
     if (r.ok) {
       APP.roster = normRoster(r.roster); APP.settings = Object.assign(APP.settings, r.settings || {});
-      LS.set(KEY.CACHE, APP.roster); setNetPill('on');
+      LS.set(KEY.CACHE, APP.roster); setNetPill('on'); setImages(r.images);
     } else {
       APP.roster = normRoster(LS.get(KEY.CACHE, null) || DEFAULT_ROSTER); setNetPill('err');
     }
   } else {
     APP.roster = normRoster(LS.get(KEY.ROSTER, null) || DEFAULT_ROSTER);
     APP.settings = localSettings(); setNetPill('off');
+    setImages(LS.get(KEY.IMAGES, {}));
   }
   checkResume();
   flushPending();
 }
 async function refreshInit() {
-  if (!APP.online) { APP.settings = localSettings(); APP.roster = normRoster(LS.get(KEY.ROSTER, null) || DEFAULT_ROSTER); return true; }
+  if (!APP.online) { APP.settings = localSettings(); APP.roster = normRoster(LS.get(KEY.ROSTER, null) || DEFAULT_ROSTER); setImages(LS.get(KEY.IMAGES, {})); return true; }
   const r = await gas('init');
-  if (r.ok) { APP.roster = normRoster(r.roster); APP.settings = Object.assign(APP.settings, r.settings || {}); LS.set(KEY.CACHE, APP.roster); setNetPill('on'); return true; }
+  if (r.ok) { APP.roster = normRoster(r.roster); APP.settings = Object.assign(APP.settings, r.settings || {}); LS.set(KEY.CACHE, APP.roster); setNetPill('on'); setImages(r.images); return true; }
   return false;
 }
 
@@ -961,6 +1045,8 @@ function renderQ() {
   const lv = $('#qLv'); lv.className = 'lv ' + q.lv; lv.textContent = 'ระดับ' + LV_NAME[q.lv];
   $('#qNum').textContent = 'QUESTION ' + (i + 1) + ' / ' + TOTAL;
   $('#qText').innerHTML = q.q.replace(/___/g, '<span class="blank"></span>');
+  const qu = (APP.images || {})['q:' + q.id], qi = $('#qImg');
+  if (qu) { if (qi.getAttribute('src') !== qu) qi.src = qu; qi.style.display = 'block'; qi.onclick = () => zoomImg(qu); } else { qi.style.display = 'none'; qi.removeAttribute('src'); }
   $('#opts').innerHTML = s.opt[i].map((o, d) => '<button class="opt' + (s.ans[i] === o ? ' sel' + (APP.justPicked === o ? ' pop' : '') : '') + '" data-o="' + o + '"><span class="k">' + LETTERS[d] + '</span><span class="t"></span></button>').join('');
   $$('#opts .opt').forEach((b, d) => { b.querySelector('.t').textContent = q.o[s.opt[i][d]]; b.onclick = () => choose(+b.dataset.o); });
   $('#prevBtn').disabled = i === 0;
@@ -1064,6 +1150,7 @@ function verdict(p) { return p >= 80 ? '🏆 ยอดเยี่ยมมา�
 function barHTML(label, c, t, color) { const p = t ? Math.round(c / t * 100) : 0; return '<div class="bar"><div class="lab"><span>' + label + '</span><span>' + c + '/' + t + '</span></div><div class="tr"><div class="fl" data-w="' + p + '" style="background:' + color + '"></div></div></div>'; }
 function showResult() {
   const s = APP.session, r = s.result; show('result');
+  const ri = $('#resImg'), ru = (APP.images || {}).result; if (ru) { ri.src = ru; ri.style.display = 'block'; } else ri.style.display = 'none';
   countUp($('#resScore'), r.score, 1200); $('#resOf').textContent = '/ ' + TOTAL;
   const rk = rankOf(r.pct), rb = $('#resRank'); rb.textContent = rk[0]; rb.style.background = rk[1]; rb.style.color = rk[2];
   if (APP.celebrated !== s.key + '#' + s.attempt) { APP.celebrated = s.key + '#' + s.attempt; setTimeout(() => { if (r.pct >= 50) { SFX.fanfare(); confetti(r.pct >= 80); } else SFX.soft(); }, 400); }
@@ -1081,7 +1168,8 @@ function showResult() {
     rc.style.display = 'block';
     $('#review').innerHTML = s.qids.map((id, k) => {
       const q = QMAP[id], a = s.ans[k], ok = a === 0;
-      return '<div class="rv ' + (ok ? 'rv-ok' : 'rv-bad') + '"><div class="q">' + (k + 1) + '. ' + q.q.replace(/___/g, '_____') + '</div><div class="a">' + (ok ? '✅ ' : '❌ คุณตอบ: <b>' + esc(a === null ? '(ไม่ได้ตอบ)' : q.o[a]) + '</b> · ') + 'คำตอบที่ถูก: <b style="color:var(--ok)">' + esc(q.o[0]) + '</b></div><div class="ex">💡 ' + esc(q.ex) + '</div></div>';
+      const iu = (APP.images || {})['q:' + id];
+      return '<div class="rv ' + (ok ? 'rv-ok' : 'rv-bad') + '">' + (iu ? '<img src="' + esc(iu) + '" alt="">' : '') + '<div class="q">' + (k + 1) + '. ' + q.q.replace(/___/g, '_____') + '</div><div class="a">' + (ok ? '✅ ' : '❌ คุณตอบ: <b>' + esc(a === null ? '(ไม่ได้ตอบ)' : q.o[a]) + '</b> · ') + 'คำตอบที่ถูก: <b style="color:var(--ok)">' + esc(q.o[0]) + '</b></div><div class="ex">💡 ' + esc(q.ex) + '</div></div>';
     }).join('');
   } else {
     rc.style.display = 'block';
@@ -1093,7 +1181,17 @@ $('#toHome').onclick = () => { checkResume(); show('home'); };
 
 /* save result image (pure canvas, no library) */
 function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
-function drawResultImage() {
+function loadImg(src) {
+  return new Promise(res => {
+    if (!src || typeof Image === 'undefined') return res(null);
+    const im = new Image(); let done = false; const fin = v => { if (!done) { done = true; res(v); } };
+    if (!/^data:/.test(src)) im.crossOrigin = 'anonymous';
+    im.onload = () => fin(im); im.onerror = () => fin(null); setTimeout(() => fin(null), 5000); im.src = src;
+  });
+}
+function drawFit(ctx, im, x, y, w, h) { const k = Math.min(w / im.naturalWidth, h / im.naturalHeight), dw = im.naturalWidth * k, dh = im.naturalHeight * k; ctx.drawImage(im, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh); }
+function drawResultImage(imgs) {
+  imgs = imgs || {};
   const s = APP.session, r = s.result, W = 1080, H = 1350;
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const ctx = c.getContext('2d'); if (!ctx) return null;
@@ -1101,6 +1199,7 @@ function drawResultImage() {
   let g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#141b4a'); g.addColorStop(1, '#070b1f'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   ctx.fillStyle = 'rgba(255,207,110,.10)'; ctx.beginPath(); ctx.arc(W - 80, 90, 260, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = 'rgba(62,230,196,.08)'; ctx.beginPath(); ctx.arc(60, H - 60, 240, 0, Math.PI * 2); ctx.fill();
+  try { if (imgs.logo) drawFit(ctx, imgs.logo, 50, 40, 110, 110); if (imgs.result) drawFit(ctx, imgs.result, W - 210, 30, 170, 170); } catch (e) {}
   ctx.textAlign = 'center';
   ctx.fillStyle = '#3ee6c4'; ctx.font = '800 30px ' + F; ctx.fillText('PRETEST · ผลแบบทดสอบก่อนเรียน', W / 2, 110);
   g = ctx.createLinearGradient(200, 0, 880, 0); g.addColorStop(0, '#ffffff'); g.addColorStop(.5, '#ffcf6e'); g.addColorStop(1, '#ffb23f');
@@ -1134,8 +1233,15 @@ function drawResultImage() {
   ctx.fillStyle = '#ffcf6e'; ctx.font = '800 28px ' + F; ctx.fillText('By T.OAT · ' + CONFIG.SCHOOL, W / 2, H - 60);
   try { return c.toDataURL('image/png'); } catch (e) { return null; }
 }
-$('#saveImg').onclick = () => {
-  const url = drawResultImage();
+$('#saveImg').onclick = async () => {
+  const b = $('#saveImg'); if (b.disabled) return; b.disabled = true;
+  let url;
+  try {
+    const I = APP.images || {};
+    const [lg, rs] = await Promise.all([loadImg(I.logo), loadImg(I.result)]);
+    url = drawResultImage({ logo: lg, result: rs });
+    if (!url && (lg || rs)) url = drawResultImage({});
+  } finally { b.disabled = false; }
   if (!url) return toast('สร้างรูปไม่สำเร็จ ลองแคปหน้าจอแทนนะ', true);
   const fn = 'pretest_' + APP.session.student.room.replace(/[^\w฀-๿]/g, '') + '_' + APP.session.student.no + '.png';
   modal('📸 รูปผลสอบ', '<img src="' + url + '" alt="ผลสอบ" style="width:100%;border-radius:12px;display:block"><p class="muted" style="font-size:13px;margin:10px 0 0">iPad: กดค้างที่รูป → “บันทึกไปยังรูปภาพ” · Chromebook: กดปุ่มดาวน์โหลด</p>',
@@ -1171,6 +1277,7 @@ function switchTab(id) {
   if (id === 'live') { APP.liveSig = ''; loadLive(); APP.pollT = setInterval(() => { if (!document.hidden) loadLive(); }, CONFIG.POLL_MS); }
   if (id === 'roster') loadRosterEditor();
   if (id === 'set') loadSettingsUI();
+  if (id === 'img') loadImgUI();
 }
 function stopPoll() { clearInterval(APP.pollT); APP.pollT = null; }
 let liveBusy = false;
@@ -1301,6 +1408,97 @@ $('#pinSave').onclick = async () => {
   if (APP.online) { const r = await gas('setSetting', { pin: APP.pin, key: 'pin', value: v }); if (!r.ok) return toast('เปลี่ยน PIN ไม่สำเร็จ', true); }
   else { const s = LS.get(KEY.SETTINGS, {}); s.pin = v; LS.set(KEY.SETTINGS, s); }
   APP.pin = v; $('#newPin').value = ''; toast('✅ เปลี่ยน PIN แล้ว');
+};
+
+/* ---------- admin: images & theme ---------- */
+const SLOTS = [
+  { k: 'logo', name: '🏫 โลโก้โรงเรียน', hint: 'แนะนำ 512×512 px · PNG พื้นใส · แสดงมุมบน ฉากเปิด และรูปผลสอบ', max: 512 },
+  { k: 'banner', name: '🎏 แบนเนอร์หน้าแรก', hint: 'แนะนำ 1600×500 px (16:5) · แสดงเหนือหน้าแรก', max: 1600 },
+  { k: 'bg', name: '🌄 ภาพพื้นหลังทั้งเว็บ', hint: 'แนะนำ 1920×1080 px · ระบบใส่ฟิล์มมืดให้อ่านตัวหนังสือง่าย', max: 1920 },
+  { k: 'result', name: '🏅 สติกเกอร์หน้าผลสอบ', hint: 'แนะนำ 400×400 px · PNG พื้นใส · แปะมุมการ์ดผลสอบ', max: 600 }
+];
+let pendingSlot = null;
+function loadImgUI() {
+  $('#themes').innerHTML = THEMES.map(t => '<button class="th' + ((APP.settings.theme || 'midnight') === t[0] ? ' on' : '') + '" data-th="' + t[0] + '"><i style="background:' + t[2] + '"></i>' + t[1] + '</button>').join('');
+  $$('#themes .th').forEach(b => b.onclick = () => setTheme(b.dataset.th));
+  const I = APP.images || {};
+  $('#imgSlots').innerHTML = SLOTS.map(sl => '<div class="slot" data-slot="' + sl.k + '"><b>' + sl.name + '</b><div class="hint">' + sl.hint + '</div><div class="pv" style="' + (I[sl.k] ? 'background-image:url(&quot;' + esc(I[sl.k]) + '&quot;)' : '') + '">' + (I[sl.k] ? '' : 'ยังไม่มีรูป') + '</div>'
+    + '<div class="row"><button class="btn teal sm" data-up="' + sl.k + '">📁 อัปโหลด</button>' + (I[sl.k] ? '<button class="btn danger sm" data-del="' + sl.k + '">🗑 ลบ</button>' : '') + '</div>'
+    + '<div class="row" style="margin-top:6px"><input class="urlin" placeholder="🔗 วางลิงก์รูป" data-url="' + sl.k + '"><button class="btn ghost sm" data-seturl="' + sl.k + '">ใช้</button></div></div>').join('');
+  renderQiList();
+  bindImgButtons($('#ap-img'));
+}
+function renderQiList() {
+  const f = ($('#qiFilter').value || '').trim().toLowerCase(), I = APP.images || {};
+  const list = BANK.filter(q => !f || q.id.toLowerCase().includes(f) || q.q.toLowerCase().includes(f));
+  $('#qiList').innerHTML = list.map(q => { const u = I['q:' + q.id]; return '<div class="qir"><div class="tn" style="' + (u ? 'background-image:url(&quot;' + esc(u) + '&quot;)' : '') + '">' + (u ? '' : '🖼') + '</div><div><div class="qt"><b>' + q.id + '</b> · ' + esc(q.q.replace(/<[^>]+>/g, '')).slice(0, 110) + '</div><div class="row"><button class="btn teal sm" data-up="q:' + q.id + '">📁</button>' + (u ? '<button class="btn danger sm" data-del="q:' + q.id + '">🗑</button>' : '') + '<input class="urlin" placeholder="🔗 ลิงก์รูป" data-url="q:' + q.id + '"><button class="btn ghost sm" data-seturl="q:' + q.id + '">ใช้</button></div></div></div>'; }).join('') || '<div class="empty">ไม่พบข้อที่ค้นหา</div>';
+  bindImgButtons($('#qiList'));
+}
+$('#qiFilter').addEventListener('input', renderQiList);
+function bindImgButtons(root) {
+  root.querySelectorAll('[data-up]').forEach(b => b.onclick = () => { pendingSlot = b.dataset.up; $('#imgFile').value = ''; $('#imgFile').click(); });
+  root.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => {
+    const ok = await modal('ลบรูปนี้?', '<p class="muted">รูปจะถูกเอาออกจากเว็บ</p>', [{ label: 'ยกเลิก', value: false }, { label: 'ลบ', value: true, cls: 'danger' }]);
+    if (ok) saveImage(b.dataset.del, '');
+  });
+  root.querySelectorAll('[data-seturl]').forEach(b => b.onclick = () => {
+    const k = b.dataset.seturl, inp = root.querySelector('[data-url="' + k + '"]'), u = fixImgUrl(inp && inp.value);
+    if (!/^https:\/\//.test(u)) return toast('ลิงก์ต้องขึ้นต้นด้วย https://', true);
+    if (/^https:\/\/postimg\.cc\//.test(u)) return toast('นี่คือลิงก์หน้าเว็บ — กรุณาใช้ “Direct link” (i.postimg.cc/…jpg)', true);
+    saveImage(k, u);
+  });
+}
+async function setTheme(t) {
+  if (APP.online) { const r = await gas('setSetting', { pin: APP.pin, key: 'theme', value: t }); if (!r.ok) return toast('บันทึกธีมไม่สำเร็จ', true); }
+  else { const s = LS.get(KEY.SETTINGS, {}); s.theme = t; LS.set(KEY.SETTINGS, s); }
+  APP.settings.theme = t; applyImages(); loadImgUI(); toast('🎨 เปลี่ยนธีมแล้ว');
+}
+async function saveImage(slot, url) {
+  const panel = $('#ap-img'); panel.classList.add('upbusy');
+  try {
+    if (APP.online) { const r = await gas('setImage', { pin: APP.pin, slot, url }); if (!r.ok) return toast('บันทึกรูปไม่สำเร็จ: ' + (r.error || ''), true); }
+    else { const m = LS.get(KEY.IMAGES, {}); if (url) m[slot] = url; else delete m[slot]; LS.set(KEY.IMAGES, m); }
+    const m = Object.assign({}, APP.images); if (url) m[slot] = url; else delete m[slot];
+    setImages(m); loadImgUI(); toast(url ? '✅ ใส่รูปแล้ว' : '🗑 ลบรูปแล้ว');
+  } finally { panel.classList.remove('upbusy'); }
+}
+function readAsDataURL(file) { return new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = rej; fr.readAsDataURL(file); }); }
+async function compressImage(file, max) {
+  const raw = await readAsDataURL(file);
+  if (/gif/.test(file.type)) return { data: raw, mime: 'image/gif' };
+  const im = await loadImg(raw); if (!im) return { data: raw, mime: file.type };
+  const k = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight));
+  const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k));
+  const ctx = c.getContext && c.getContext('2d'); if (!ctx) return { data: raw, mime: file.type };
+  ctx.drawImage(im, 0, 0, c.width, c.height);
+  const png = /png|webp/.test(file.type), mime = png ? 'image/png' : 'image/jpeg';
+  let out = c.toDataURL(mime, 0.86);
+  if (png && out.length > 1.6e6) { out = c.toDataURL('image/jpeg', 0.86); return { data: out, mime: 'image/jpeg' }; }
+  return { data: out, mime };
+}
+$('#imgFile').onchange = async () => {
+  const f = $('#imgFile').files[0], slot = pendingSlot; if (!f || !slot) return;
+  if (!/^image\//.test(f.type)) return toast('กรุณาเลือกไฟล์รูปภาพ', true);
+  if (f.size > 15 * 1024 * 1024) return toast('ไฟล์ใหญ่เกิน 15 MB', true);
+  const sl = SLOTS.find(x => x.k === slot), max = sl ? sl.max : 1200;
+  const panel = $('#ap-img'); panel.classList.add('upbusy'); toast('⏫ กำลังอัปโหลดรูป…');
+  try {
+    const c = await compressImage(f, APP.online ? max : Math.min(max, 1000));
+    if (!/^image\/(png|jpeg|gif|webp)$/.test(c.mime)) return toast('รองรับเฉพาะ JPG / PNG / GIF / WEBP', true);
+    if (APP.online) {
+      const r = await gas('uploadImage', { pin: APP.pin, slot, mime: c.mime, data: c.data.split(',')[1] });
+      if (!r.ok) return toast('อัปโหลดไม่สำเร็จ: ' + (r.error === 'network' ? 'เน็ตหลุด หรือยังไม่ได้อนุญาตสิทธิ์ Drive' : r.error), true);
+      const m = Object.assign({}, APP.images, { [slot]: r.url }); setImages(m); loadImgUI();
+      if (r.warn === 'sharing') modal('⚠️ บัญชีจำกัดการแชร์', '<p>อัปโหลดแล้ว แต่บัญชี Google ของโรงเรียนไม่อนุญาตให้แชร์แบบ “ทุกคนที่มีลิงก์” นักเรียนอาจมองไม่เห็นรูป</p><p class="muted">แนะนำ: อัปรูปที่ postimg.cc แล้ววาง Direct link แทน</p>', [{ label: 'เข้าใจแล้ว', value: 1, cls: 'gold' }]);
+      else toast('✅ อัปโหลดรูปแล้ว');
+    } else {
+      if (c.data.length > 2.5e6) return toast('รูปใหญ่เกินสำหรับโหมดออฟไลน์', true);
+      const m = LS.get(KEY.IMAGES, {}); m[slot] = c.data;
+      try { localStorage.setItem(KEY.IMAGES, JSON.stringify(m)); } catch (e) { return toast('พื้นที่เก็บในเครื่องเต็ม — เชื่อม Google Sheets เพื่อเก็บรูปได้ไม่จำกัด', true); }
+      setImages(m); loadImgUI(); toast('✅ ใส่รูปแล้ว (เก็บในเครื่องนี้)');
+    }
+  } catch (e) { toast('อ่านไฟล์รูปไม่สำเร็จ', true); }
+  finally { panel.classList.remove('upbusy'); pendingSlot = null; }
 };
 
 if (/[?&]admin=1/.test(location.search)) setTimeout(() => $('#adminOpen').click(), 300);
