@@ -826,10 +826,30 @@ async function gas(action, data) {
   const to = setTimeout(() => ctrl && ctrl.abort(), 20000);
   try {
     const r = await fetch(CONFIG.GAS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action }, data || {})), signal: ctrl ? ctrl.signal : undefined });
-    const j = await r.json();
+    const txt = await (r.text ? r.text() : r.json().then(x => JSON.stringify(x)));
+    let j; try { j = JSON.parse(txt); } catch (e) {
+      return { ok: false, error: /authoriz|อนุญาต|permission/i.test(txt) ? 'auth' : 'bad_response' };
+    }
     return j && typeof j === 'object' ? j : { ok: false, error: 'bad_response' };
   } catch (e) { return { ok: false, error: 'network' }; }
   finally { clearTimeout(to); }
+}
+const BACKEND_VERSION = 2;
+function errTH(e) {
+  return ({
+    unknown_action: 'Code.gs ยังเป็นเวอร์ชันเก่า → Deploy › Manage deployments › ✏️ › Version: New version',
+    bad_key: 'Code.gs ยังเป็นเวอร์ชันเก่า → Deploy › Manage deployments › ✏️ › Version: New version',
+    auth: 'ยังไม่ได้อนุญาตสิทธิ์ Google Drive → เปิด Apps Script กด ▶ Run ฟังก์ชัน setup แล้วกดอนุญาต',
+    network: 'เชื่อมต่อไม่ได้ (เน็ตหลุด หรือ Deploy ไม่ได้ตั้งเป็น Anyone)',
+    bad_response: 'Apps Script ตอบกลับผิดรูปแบบ — ลอง Deploy New version อีกครั้ง',
+    pin: 'PIN ไม่ถูกต้อง (อาจมีการเปลี่ยน PIN) — ออกแล้วเข้าแผงครูใหม่',
+    busy: 'ระบบกำลังยุ่ง ลองใหม่อีกครั้ง',
+    bad_theme: 'ธีมไม่ถูกต้อง', bad_slot: 'ตำแหน่งรูปไม่ถูกต้อง', bad_url: 'ลิงก์รูปต้องขึ้นต้นด้วย https://',
+    bad_image: 'รองรับเฉพาะ JPG / PNG / GIF / WEBP', too_big: 'ไฟล์ใหญ่เกิน 8 MB', empty: 'ไม่มีรายชื่อให้บันทึก'
+  })[e] || ('ข้อผิดพลาด: ' + (e || 'ไม่ทราบสาเหตุ'));
+}
+function failModal(title, e) {
+  modal('⚠️ ' + title, '<p>' + esc(errTH(e)) + '</p><p class="muted" style="font-size:12px">รหัส: ' + esc(e || '-') + '</p>', [{ label: 'ตกลง', value: 1, cls: 'gold' }]);
 }
 function localSettings() { return Object.assign({ examOpen: true, allowRetake: false, showReview: false, theme: 'midnight', pin: CONFIG.LOCAL_PIN }, LS.get(KEY.SETTINGS, {})); }
 /* ---------- images & theme ---------- */
@@ -867,7 +887,7 @@ async function boot() {
     const r = await gas('init');
     if (r.ok) {
       APP.roster = normRoster(r.roster); APP.settings = Object.assign(APP.settings, r.settings || {});
-      LS.set(KEY.CACHE, APP.roster); setNetPill('on'); setImages(r.images);
+      LS.set(KEY.CACHE, APP.roster); setNetPill('on'); setImages(r.images); APP.backendVersion = r.version || 1;
     } else {
       APP.roster = normRoster(LS.get(KEY.CACHE, null) || DEFAULT_ROSTER); setNetPill('err');
     }
@@ -882,7 +902,7 @@ async function boot() {
 async function refreshInit() {
   if (!APP.online) { APP.settings = localSettings(); APP.roster = normRoster(LS.get(KEY.ROSTER, null) || DEFAULT_ROSTER); setImages(LS.get(KEY.IMAGES, {})); return true; }
   const r = await gas('init');
-  if (r.ok) { APP.roster = normRoster(r.roster); APP.settings = Object.assign(APP.settings, r.settings || {}); LS.set(KEY.CACHE, APP.roster); setNetPill('on'); setImages(r.images); return true; }
+  if (r.ok) { APP.roster = normRoster(r.roster); APP.settings = Object.assign(APP.settings, r.settings || {}); LS.set(KEY.CACHE, APP.roster); setNetPill('on'); setImages(r.images); APP.backendVersion = r.version || 1; return true; }
   return false;
 }
 
@@ -1265,6 +1285,7 @@ $('#adminOpen').onclick = async () => {
 };
 function enterAdmin() {
   show('admin'); switchTab('live');
+  if (APP.online) refreshInit().then(ok => { if (ok && APP.backendVersion < BACKEND_VERSION) modal('⚠️ Code.gs ยังเป็นเวอร์ชันเก่า', '<p>ระบบรูปภาพและธีมจะบันทึกไม่ได้จนกว่าจะอัปเดต</p><ol style="padding-left:20px;line-height:1.8"><li>เปิด Apps Script → ลบโค้ดเดิม วาง <b>Code.gs ตัวใหม่</b> → บันทึก</li><li>กด ▶ Run ฟังก์ชัน <b>setup</b> → อนุญาตสิทธิ์ (Drive)</li><li>Deploy → Manage deployments → ✏️ → Version: <b>New version</b> → Deploy</li></ol><p class="muted">URL เดิมใช้ต่อได้ ไม่ต้องแก้ index.html</p>', [{ label: 'เข้าใจแล้ว', value: 1, cls: 'gold' }]); });
   $('#gasNote').innerHTML = APP.online ? '🟢 เชื่อมต่อ Google Sheets แล้ว — รายชื่อ/ผลสอบ/การตั้งค่า เก็บในชีตของครู ใช้ได้ทุกเครื่อง' : '🟡 <b>โหมดออฟไลน์</b> — ข้อมูลเก็บเฉพาะเครื่องนี้ ใส่ GAS_URL ในไฟล์ index.html เพื่อให้นักเรียนทุกเครื่องเห็นรายชื่อเดียวกันและส่งคะแนนถึงครู';
   $('#rosterWhere').textContent = APP.online ? '· บันทึกลงชีต “Roster” (ครูพิมพ์ในชีตโดยตรงก็ได้)' : '· (ออฟไลน์: บันทึกเฉพาะเครื่องนี้)';
 }
@@ -1316,7 +1337,7 @@ async function resetRow(key) {
   const name = key.split('|')[2] || key;
   const ok = await modal('รีเซ็ตผลสอบ?', '<p>ลบผลของ <b>' + esc(name) + '</b> เพื่อให้ทำใหม่ได้</p><p class="muted">ข้อมูลที่ลบจะกู้คืนไม่ได้</p>', [{ label: 'ยกเลิก', value: false }, { label: 'รีเซ็ต', value: true, cls: 'danger' }]);
   if (!ok) return;
-  if (APP.online) { const r = await gas('reset', { pin: APP.pin, key }); if (!r.ok) return toast('รีเซ็ตไม่สำเร็จ', true); }
+  if (APP.online) { const r = await gas('reset', { pin: APP.pin, key }); if (!r.ok) return failModal('รีเซ็ตไม่สำเร็จ', r.error); }
   else { const res = LS.get(KEY.RESULTS, {}); delete res[key]; LS.set(KEY.RESULTS, res); }
   const s = LS.get(KEY.SESSION, null); if (s && s.key === key) LS.del(KEY.SESSION);
   toast('✅ รีเซ็ตแล้ว'); APP.liveSig = ''; loadLive();
@@ -1380,7 +1401,7 @@ $('#rosterSave').onclick = async () => {
   if (r.dup.length) { const go = await modal('มีเลขที่ซ้ำ', '<p>' + esc(r.dup.join(', ')) + '</p><p class="muted">ปกติแต่ละห้องไม่ควรมีเลขที่ซ้ำ</p>', [{ label: 'กลับไปแก้', value: false }, { label: 'บันทึกต่อ', value: true, cls: 'gold' }]); if (!go) return; }
   const btn = $('#rosterSave'); btn.disabled = true;
   try {
-    if (APP.online) { const x = await gas('setRoster', { pin: APP.pin, rows: r.rows }); if (!x.ok) return toast('บันทึกไม่สำเร็จ: ' + (x.error || ''), true); }
+    if (APP.online) { const x = await gas('setRoster', { pin: APP.pin, rows: r.rows }); if (!x.ok) return failModal('บันทึกรายชื่อไม่สำเร็จ', x.error); }
     else LS.set(KEY.ROSTER, r.rows);
     APP.roster = normRoster(r.rows); LS.set(KEY.CACHE, APP.roster);
     $('#rosterTxt').value = rosterToText(APP.roster); updateRosterCount();
@@ -1396,7 +1417,7 @@ async function loadSettingsUI() {
 async function saveSetting(k, v, el) {
   el.disabled = true;
   try {
-    if (APP.online) { const r = await gas('setSetting', { pin: APP.pin, key: k, value: v }); if (!r.ok) { el.checked = !v; return toast('บันทึกไม่สำเร็จ', true); } }
+    if (APP.online) { const r = await gas('setSetting', { pin: APP.pin, key: k, value: v }); if (!r.ok) { el.checked = !v; return failModal('บันทึกการตั้งค่าไม่สำเร็จ', r.error); } }
     else { const s = LS.get(KEY.SETTINGS, {}); s[k] = v; LS.set(KEY.SETTINGS, s); }
     APP.settings[k] = v; toast('✅ บันทึกแล้ว');
   } finally { el.disabled = false; }
@@ -1405,7 +1426,7 @@ async function saveSetting(k, v, el) {
 $('#pinSave').onclick = async () => {
   const v = $('#newPin').value.trim();
   if (!/^\d{4,8}$/.test(v)) return toast('PIN ต้องเป็นตัวเลข 4–8 หลัก', true);
-  if (APP.online) { const r = await gas('setSetting', { pin: APP.pin, key: 'pin', value: v }); if (!r.ok) return toast('เปลี่ยน PIN ไม่สำเร็จ', true); }
+  if (APP.online) { const r = await gas('setSetting', { pin: APP.pin, key: 'pin', value: v }); if (!r.ok) return failModal('เปลี่ยน PIN ไม่สำเร็จ', r.error); }
   else { const s = LS.get(KEY.SETTINGS, {}); s.pin = v; LS.set(KEY.SETTINGS, s); }
   APP.pin = v; $('#newPin').value = ''; toast('✅ เปลี่ยน PIN แล้ว');
 };
@@ -1449,14 +1470,14 @@ function bindImgButtons(root) {
   });
 }
 async function setTheme(t) {
-  if (APP.online) { const r = await gas('setSetting', { pin: APP.pin, key: 'theme', value: t }); if (!r.ok) return toast('บันทึกธีมไม่สำเร็จ', true); }
+  if (APP.online) { const r = await gas('setSetting', { pin: APP.pin, key: 'theme', value: t }); if (!r.ok) return failModal('บันทึกธีมไม่สำเร็จ', r.error); }
   else { const s = LS.get(KEY.SETTINGS, {}); s.theme = t; LS.set(KEY.SETTINGS, s); }
   APP.settings.theme = t; applyImages(); loadImgUI(); toast('🎨 เปลี่ยนธีมแล้ว');
 }
 async function saveImage(slot, url) {
   const panel = $('#ap-img'); panel.classList.add('upbusy');
   try {
-    if (APP.online) { const r = await gas('setImage', { pin: APP.pin, slot, url }); if (!r.ok) return toast('บันทึกรูปไม่สำเร็จ: ' + (r.error || ''), true); }
+    if (APP.online) { const r = await gas('setImage', { pin: APP.pin, slot, url }); if (!r.ok) return failModal('บันทึกรูปไม่สำเร็จ', r.error); }
     else { const m = LS.get(KEY.IMAGES, {}); if (url) m[slot] = url; else delete m[slot]; LS.set(KEY.IMAGES, m); }
     const m = Object.assign({}, APP.images); if (url) m[slot] = url; else delete m[slot];
     setImages(m); loadImgUI(); toast(url ? '✅ ใส่รูปแล้ว' : '🗑 ลบรูปแล้ว');
@@ -1487,7 +1508,7 @@ $('#imgFile').onchange = async () => {
     if (!/^image\/(png|jpeg|gif|webp)$/.test(c.mime)) return toast('รองรับเฉพาะ JPG / PNG / GIF / WEBP', true);
     if (APP.online) {
       const r = await gas('uploadImage', { pin: APP.pin, slot, mime: c.mime, data: c.data.split(',')[1] });
-      if (!r.ok) return toast('อัปโหลดไม่สำเร็จ: ' + (r.error === 'network' ? 'เน็ตหลุด หรือยังไม่ได้อนุญาตสิทธิ์ Drive' : r.error), true);
+      if (!r.ok) return failModal('อัปโหลดรูปไม่สำเร็จ', r.error);
       const m = Object.assign({}, APP.images, { [slot]: r.url }); setImages(m); loadImgUI();
       if (r.warn === 'sharing') modal('⚠️ บัญชีจำกัดการแชร์', '<p>อัปโหลดแล้ว แต่บัญชี Google ของโรงเรียนไม่อนุญาตให้แชร์แบบ “ทุกคนที่มีลิงก์” นักเรียนอาจมองไม่เห็นรูป</p><p class="muted">แนะนำ: อัปรูปที่ postimg.cc แล้ววาง Direct link แทน</p>', [{ label: 'เข้าใจแล้ว', value: 1, cls: 'gold' }]);
       else toast('✅ อัปโหลดรูปแล้ว');
