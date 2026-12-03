@@ -357,6 +357,118 @@ body.lite .banner::before{display:none}
 .upbusy{opacity:.5;pointer-events:none}
 @media (max-width:720px){.clock3d{max-width:230px;order:-1}.ochip{font-size:11px;width:96px;margin-left:-48px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.title,.sp-title{clip-path:none!important}}
+
+/* ================= 💎 POLISH v3 ================= */
+.card{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.012)) padding-box,linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.04) 35%,rgba(255,255,255,.02) 65%,color-mix(in srgb,var(--gold) 40%,transparent)) border-box,var(--panel);border:1px solid transparent;border-radius:26px}
+.card{background-color:var(--panel)}
+.btn{border-radius:16px;letter-spacing:.01em}
+.btn.gold{background:linear-gradient(135deg,var(--gold),var(--gold2));box-shadow:0 10px 28px color-mix(in srgb,var(--gold2) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(0,0,0,.12)}
+.btn.teal{box-shadow:0 10px 26px rgba(34,184,156,.35),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -3px 0 rgba(0,0,0,.12)}
+.btn.ghost{background:rgba(255,255,255,.05)}
+.btn.big{min-height:60px;font-size:19px;border-radius:18px}
+.btn.pulse-cta{animation:cta 1.8s ease-in-out infinite}
+@keyframes cta{0%,100%{box-shadow:0 10px 28px color-mix(in srgb,var(--gold2) 45%,transparent),0 0 0 0 color-mix(in srgb,var(--gold) 60%,transparent)}50%{box-shadow:0 10px 28px color-mix(in srgb,var(--gold2) 45%,transparent),0 0 0 12px transparent}}
+body.lite .btn.pulse-cta{animation:none}
+.stat{background:rgba(255,255,255,.04);border-radius:16px}
+.stat.hl{background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 22%,transparent),color-mix(in srgb,var(--teal) 14%,transparent));border-color:color-mix(in srgb,var(--gold) 45%,transparent)}
+.stat.hl b{color:#fff}
+.name{border-radius:16px;background:rgba(255,255,255,.04)}
+.name:hover{background:rgba(255,255,255,.07)}
+.no{background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 30%,transparent),color-mix(in srgb,var(--gold2) 14%,transparent));color:#fff}
+.opt{background:rgba(255,255,255,.045);border-radius:16px}
+.opt .k{background:rgba(255,255,255,.08);border-radius:12px}
+.opt.sel{background:linear-gradient(90deg,color-mix(in srgb,var(--gold) 18%,transparent),transparent)}
+.qtext{letter-spacing:.005em}
+.roundpill{padding:3px 10px;border-radius:99px;font-size:12px;font-weight:900;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#2a1800}
+.rmission{display:flex;gap:16px;align-items:center;padding:14px 16px;border-radius:18px;margin:-4px 0 18px;background:rgba(255,255,255,.04);border:1px dashed color-mix(in srgb,var(--gold) 45%,transparent)}
+.rmission .rm-l{text-align:center;flex:none;padding-right:16px;border-right:1px solid var(--line)}
+.rmission .rm-l span{display:block;font-size:12px;color:var(--mute);font-weight:700}
+.rmission .rm-l b{font-size:44px;line-height:1;font-weight:900;background:linear-gradient(135deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.rm-dots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.rm-dots i{font-style:normal;min-width:38px;height:30px;padding:0 8px;border-radius:10px;display:grid;place-items:center;font-size:13px;font-weight:900;background:rgba(255,255,255,.06);color:var(--mute);border:1px solid var(--line)}
+.rm-dots i.on{background:linear-gradient(135deg,var(--gold),var(--teal));color:#10162f;border-color:transparent}
+.rmission small{color:var(--mute);font-size:13px}
+
+/* ---------- 📸 CAPTURE CARD ---------- */
+.capture{position:relative;overflow:hidden;border-radius:30px;padding:22px 22px 20px;border:2px solid transparent;
+  background:radial-gradient(600px 300px at 0% 0%,color-mix(in srgb,var(--gold) 16%,transparent),transparent 60%) padding-box,radial-gradient(500px 300px at 100% 100%,color-mix(in srgb,var(--teal) 14%,transparent),transparent 60%) padding-box,linear-gradient(var(--panel),var(--panel)) padding-box,
+  conic-gradient(from 210deg,var(--gold),var(--teal),var(--violet),var(--gold2),var(--gold)) border-box;box-shadow:0 30px 80px rgba(0,0,0,.5);animation:upin .6s ease both}
+.cap-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:14px;border-bottom:1px dashed var(--line);margin-bottom:16px}
+.cap-brand{display:flex;gap:12px;align-items:center}
+.cap-logo{width:46px;height:46px;border-radius:12px;object-fit:contain;background:rgba(255,255,255,.06)}
+.cap-brand b{font-size:clamp(15px,2.4vw,18px)}
+.t-s{color:var(--teal)}.t-c{color:#ff9db5}
+.cap-time{text-align:right;font-size:12px;color:var(--mute);line-height:1.5;white-space:nowrap}
+.cap-time b{color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums}
+.cap-main{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+.roundmed{position:relative;width:clamp(170px,30vw,220px);aspect-ratio:1;animation:popin .8s cubic-bezier(.2,1.4,.4,1) .1s both}
+.roundmed svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 18px color-mix(in srgb,var(--gold) 35%,transparent))}
+.roundmed .seg.on{stroke-dasharray:400;stroke-dashoffset:400;animation:segdraw .8s cubic-bezier(.6,.1,.2,1) forwards}
+@keyframes segdraw{to{stroke-dashoffset:0}}
+body.lite .roundmed .seg.on{stroke-dashoffset:0;animation:none}
+.rm-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.rm-k{font-size:clamp(14px,2.4vw,18px);font-weight:800;color:rgba(255,255,255,.8)}
+.rm-in b{font-size:clamp(84px,15vw,118px);font-weight:900;margin:2px 0;background:linear-gradient(160deg,#fff 10%,var(--gold) 55%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 14px rgba(0,0,0,.35))}
+.rm-e{font-size:12px;font-weight:900;letter-spacing:.42em;color:var(--teal);margin-left:.42em}
+.cap-info{min-width:0}
+.cap-name{font-size:clamp(22px,3.6vw,30px);font-weight:900;line-height:1.2;margin:6px 0 4px}
+.cap-meta{display:flex;flex-wrap:wrap;gap:6px}
+.cap-meta span{font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.scoreline{display:flex;align-items:baseline;gap:6px;margin-top:10px}
+.scoreline b{font-size:clamp(44px,7vw,60px);font-weight:900;line-height:1;color:var(--gold)}
+.scoreline span{font-size:20px;font-weight:800;color:var(--mute)}
+.scoreline i{font-style:normal;margin-left:8px;padding:4px 10px;border-radius:10px;font-weight:900;font-size:15px;background:rgba(255,255,255,.07)}
+.capture .verdict{font-size:clamp(17px,2.6vw,21px);margin:6px 0 0}
+.capture .rank{margin:0}
+.mission{position:relative;display:flex;align-items:center;gap:14px;margin-top:18px;padding:14px 18px;border-radius:20px;overflow:hidden;animation:upin .6s ease .35s both}
+.mission .mi{font-size:34px;line-height:1}
+.mission b{display:block;font-size:clamp(17px,2.8vw,22px);font-weight:900;line-height:1.3}
+.mission small{font-size:14px;font-weight:700;opacity:.85}
+.mission.ok{background:linear-gradient(110deg,#17b57f,#3ee6c4);color:#03231b;box-shadow:0 12px 34px rgba(62,230,196,.3)}
+.mission.wait{background:linear-gradient(110deg,#ff9f43,#ffd27a);color:#2a1600;box-shadow:0 12px 34px rgba(255,159,67,.3)}
+.mission .stamp{margin-left:auto;flex:none;font-weight:900;letter-spacing:.2em;font-size:15px;padding:8px 12px;border:3px solid currentColor;border-radius:12px;transform:rotate(-8deg);opacity:.85;animation:stampin .5s cubic-bezier(.2,1.6,.4,1) .9s both}
+@keyframes stampin{from{transform:rotate(-8deg) scale(2.4);opacity:0}}
+.mission::after{content:"";position:absolute;top:0;left:-50%;width:30%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:btnsh 3.5s ease-in-out 1s infinite}
+body.lite .mission::after{display:none}
+.rounds{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:14px}
+.rchip{position:relative;text-align:center;padding:10px 6px;border-radius:16px;background:rgba(255,255,255,.05);border:1.5px solid var(--line);animation:cardIn .45s cubic-bezier(.2,.9,.3,1.2) both}
+.rchip span{display:block;font-size:12px;font-weight:800;color:var(--mute)}
+.rchip b{font-size:26px;font-weight:900}
+.rchip b small{font-size:13px;color:var(--mute);font-weight:800}
+.rchip em{position:absolute;top:-9px;left:50%;transform:translateX(-50%);font-style:normal;font-size:11px;font-weight:900;padding:2px 8px;border-radius:99px;background:var(--gold);color:#2a1800;white-space:nowrap}
+.rchip.cur{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent)}
+.rchip.todo{border-style:dashed;opacity:.6}
+.rchip.todo b{color:var(--mute)}
+.resimg{top:86px;bottom:auto;right:18px;width:clamp(70px,12vw,104px)}
+.nextbar{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+.subcard{padding:16px;border-radius:18px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
+.subh{font-weight:900;margin-bottom:10px}
+.kpis{grid-template-columns:repeat(5,1fr)}
+.kpi.ok b{color:var(--ok)}
+.mcell{display:inline-block;padding:3px 10px;border-radius:99px;font-weight:900;background:rgba(255,255,255,.07)}
+.mcell.ok{background:rgba(53,212,154,.16);color:var(--ok)}
+.histc span{display:inline-block;margin-right:4px;padding:2px 7px;border-radius:8px;background:rgba(255,255,255,.06);font-size:12px;font-weight:700}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper b{font-size:24px;min-width:28px;text-align:center;color:var(--gold)}
+@media (max-width:720px){
+  .cap-main{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .cap-meta,.scoreline{justify-content:center}
+  .nextbar{grid-template-columns:1fr 1fr}.nextbar .big{grid-column:1/-1}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .resimg{top:92px;right:10px;width:72px}
+  .rmission{flex-direction:column;text-align:center}.rmission .rm-l{border-right:0;padding:0}.rm-dots{justify-content:center}
+}
+@media (max-width:520px){
+  .wrap{padding:14px 12px 50px}
+  .brand{font-size:12px}.ibtn{padding:0 8px}#netPill{font-size:0;padding:5px}#netPill::first-letter{font-size:12px}
+  .capture{padding:16px 14px;border-radius:24px}
+  .cap-head{flex-direction:column;align-items:center;text-align:center}.cap-brand{flex-direction:column;gap:6px}.cap-time{text-align:center}
+  .resimg{top:330px;right:10px;width:62px}
+  .mission{padding:12px 14px}.mission .stamp{display:none}.mission .mi{font-size:28px}
+  .rounds{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
+  .nextbar .btn{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.title,.sp-title{clip-path:none!important}}
 </style>
 </head>
 <body>
@@ -374,7 +486,7 @@ body.lite .banner::before{display:none}
 <div id="lvBanner"></div>
 <div class="wrap">
   <div class="topbar">
-    <div class="brand"><img class="logo" id="logoImg" alt="" style="display:none"><span class="dot" id="brandDot"></span>PERFECT CLOCK · PRETEST</div>
+    <div class="brand"><img class="logo" id="logoImg" alt="" style="display:none"><span class="dot" id="brandDot"></span>PERFECT CLOCK</div>
     <div class="tctl">
       <button class="ibtn" id="sndBtn" title="เสียง">🔊</button>
       <button class="ibtn" id="fxBtn" title="เอฟเฟกต์">✨</button>
@@ -387,15 +499,15 @@ body.lite .banner::before{display:none}
     <div class="banner" id="banner"><img id="bannerImg" alt=""></div>
     <div class="card hero">
       <div>
-        <div class="eyebrow">Pretest · ม.6</div>
+        <div class="eyebrow">แบบฝึกหัด · ม.6</div>
         <h1 class="title">Present Perfect</h1>
         <div class="vs"><span class="tag s">✔ Simple</span><span class="tag v">vs</span><span class="tag c">⏳ Continuous</span></div>
         <div class="stats">
-          <div class="stat"><b>20</b><span>ข้อต่อคน</span></div>
+          <div class="stat"><b>20</b><span>ข้อ / รอบ</span></div>
           <div class="stat"><b>60</b><span>ข้อในคลัง (สุ่ม)</span></div>
-          <div class="stat"><b>3</b><span>ระดับ ง่าย–ยาก</span></div>
+          <div class="stat hl"><b>≥<span id="statRounds">2</span></b><span>รอบ แล้วแคปส่งครู</span></div>
         </div>
-        <button class="btn gold wide" id="goPick">เริ่มทำแบบทดสอบ →</button>
+        <button class="btn gold wide big" id="goPick">เริ่มทำแบบฝึกหัด →</button>
         <div class="resume" id="resumeBox">
           <div style="font-weight:800;margin-bottom:8px" id="resumeTxt"></div>
           <button class="btn teal sm" id="resumeBtn">ทำต่อจากเดิม</button>
@@ -409,7 +521,7 @@ body.lite .banner::before{display:none}
       </div>
     </div>
     <div class="footer">
-      <span>เลือกชื่อของตัวเองแล้วเริ่มทำได้เลย · ข้อสอบแต่ละคนไม่เหมือนกัน</span>
+      <span>📸 ทำให้ครบตามจำนวนรอบ แล้วแคปหน้าผลส่งครู · ทุกรอบได้ข้อใหม่ไม่ซ้ำรอบก่อน</span>
       <button class="adminbtn" id="adminOpen">🔒 ครูโอ๊ต</button>
     </div>
   </section>
@@ -437,16 +549,17 @@ body.lite .banner::before{display:none}
           <div class="muted" id="rMeta"></div>
         </div>
       </div>
+      <div class="rmission" id="rMission"></div>
       <h2 style="font-size:22px;margin-bottom:12px">ก่อนเริ่มทำ</h2>
       <ul class="rules">
         <li><span class="ic">🎯</span><div><b>20 ข้อ เลือกตอบ</b><div class="muted">ข้อละ 1 คะแนน เรียงจากง่ายไปยาก</div></div></li>
         <li><span class="ic">🧭</span><div><b>ย้อนกลับไปแก้ได้</b><div class="muted">ก่อนกด “ส่งคำตอบ” แตะเลขข้อด้านล่างเพื่อข้ามไปได้</div></div></li>
         <li><span class="ic">👀</span><div><b>อย่าออกจากหน้านี้</b><div class="muted">การสลับแท็บ/แอปจะถูกบันทึกและแจ้งครู</div></div></li>
-        <li><span class="ic">🌱</span><div><b>นี่คือ Pretest</b><div class="muted">ทำตามความเข้าใจจริงของตัวเอง ไม่ต้องกังวลเรื่องคะแนน</div></div></li>
+        <li><span class="ic">🔁</span><div><b>ทำอย่างน้อย <span class="minR">2</span> รอบ</b><div class="muted">แต่ละรอบได้ 20 ข้อใหม่ ทำเสร็จแล้วแคปหน้าผลที่มี “รอบที่” ส่งครู</div></div></li>
       </ul>
       <div class="mbtns" style="margin-top:0">
         <button class="btn ghost" data-go="pick">← ไม่ใช่ฉัน</button>
-        <button class="btn gold" id="startBtn">เริ่มทำข้อสอบ</button>
+        <button class="btn gold" id="startBtn">เริ่มทำ ▶</button>
       </div>
     </div>
   </section>
@@ -460,7 +573,7 @@ body.lite .banner::before{display:none}
       </div>
       <div class="qmeta">
         <div class="who" id="qWho"></div>
-        <div class="badges"><span class="lv" id="qLv"></span><span class="pill">⏱ <span class="timer" id="timer">00:00</span></span><span class="pill" id="vioPill" style="display:none"></span></div>
+        <div class="badges"><span class="roundpill" id="qRound">รอบที่ 1</span><span class="lv" id="qLv"></span><span class="pill">⏱ <span class="timer" id="timer">00:00</span></span><span class="pill" id="vioPill" style="display:none"></span></div>
       </div>
     </div>
     <div class="lvbar"><div><i id="lvE" style="background:#35d49a"></i></div><div><i id="lvM" style="background:#ffcf6e"></i></div><div><i id="lvH" style="background:#ff6f91"></i></div></div>
@@ -479,33 +592,42 @@ body.lite .banner::before{display:none}
 
   <!-- RESULT -->
   <section id="scr-result" class="screen">
-    <div class="card rescard">
+    <div class="capture rescard" id="capture">
       <img class="resimg" id="resImg" alt="" style="display:none">
-      <div class="rhero">
-        <div class="bigring">
-          <svg viewBox="0 0 170 170"><circle cx="85" cy="85" r="74" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="12"/><circle id="resArc" cx="85" cy="85" r="74" fill="none" stroke="url(#gg2)" stroke-width="12" stroke-linecap="round" stroke-dasharray="464.96" stroke-dashoffset="464.96" style="transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)"/><defs><linearGradient id="gg2"><stop offset="0" stop-color="#ffcf6e"/><stop offset="1" stop-color="#3ee6c4"/></linearGradient></defs></svg>
-          <div class="sc"><div><b id="resScore">0</b><span id="resOf">/ 20</span></div></div>
+      <div class="cap-head">
+        <div class="cap-brand"><img class="cap-logo" id="capLogo" alt="" style="display:none"><div><div class="eyebrow">PERFECT CLOCK · แบบฝึกหัด</div><b>Present Perfect <span class="t-s">Simple</span> vs <span class="t-c">Continuous</span></b></div></div>
+        <div class="cap-time" id="capTime"></div>
+      </div>
+      <div class="cap-main">
+        <div class="roundmed" id="roundMed">
+          <svg viewBox="0 0 220 220" id="roundSvg"></svg>
+          <div class="rm-in"><span class="rm-k">รอบที่</span><b id="roundNum">1</b><span class="rm-e">ROUND</span></div>
         </div>
-        <div>
+        <div class="cap-info">
           <div class="rank" id="resRank"></div>
-          <div class="eyebrow">ผลแบบทดสอบก่อนเรียน</div>
+          <div class="cap-name" id="resName"></div>
+          <div class="cap-meta" id="resMeta"></div>
+          <div class="scoreline"><b id="resScore">0</b><span id="resOf">/ 20</span><i id="resPct"></i></div>
           <div class="verdict" id="resVerdict"></div>
-          <div style="font-weight:800;font-size:18px" id="resName"></div>
-          <div class="muted" id="resMeta"></div>
         </div>
       </div>
-      <div class="grid2">
-        <div class="card" style="padding:16px;box-shadow:none"><div style="font-weight:800;margin-bottom:10px">แยกตามทักษะ</div><div class="bars" id="barsT"></div></div>
-        <div class="card" style="padding:16px;box-shadow:none"><div style="font-weight:800;margin-bottom:10px">แยกตามระดับ</div><div class="bars" id="barsL"></div></div>
+      <div class="mission" id="mission"></div>
+      <div class="rounds" id="roundsRow"></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <div class="nextbar" id="nextBar">
+        <button class="btn gold big" id="nextRound">🔁 ทำรอบถัดไป</button>
+        <button class="btn teal" id="saveImg">📸 บันทึกรูปผล</button>
+        <button class="btn ghost" id="toHome">🏠 หน้าแรก</button>
       </div>
       <div class="pending" id="pendingBox">⚠️ ยังส่งคะแนนถึงครูไม่สำเร็จ (อินเทอร์เน็ตมีปัญหา) <button class="btn gold sm" id="retrySend" style="margin-left:8px">ส่งอีกครั้ง</button></div>
-      <div class="mbtns">
-        <button class="btn teal" id="saveImg">📸 บันทึกรูปผลสอบ</button>
-        <button class="btn ghost" id="toHome">กลับหน้าแรก</button>
+      <div class="grid2">
+        <div class="subcard"><div class="subh">🎯 แยกตามทักษะ</div><div class="bars" id="barsT"></div></div>
+        <div class="subcard"><div class="subh">📈 แยกตามระดับ</div><div class="bars" id="barsL"></div></div>
       </div>
     </div>
     <div class="card" style="margin-top:14px" id="reviewCard">
-      <h2 style="font-size:20px;margin-bottom:12px">เฉลยและคำอธิบาย</h2>
+      <h2 style="font-size:20px;margin-bottom:12px">💡 เฉลยและคำอธิบาย</h2>
       <div id="review"></div>
     </div>
   </section>
@@ -526,9 +648,10 @@ body.lite .banner::before{display:none}
 
       <div class="apanel on" id="ap-live">
         <div class="kpis">
-          <div class="kpi"><b id="kDone">0</b><span>ส่งแล้ว</span></div>
-          <div class="kpi"><b id="kDoing">0</b><span>กำลังทำ</span></div>
-          <div class="kpi"><b id="kAvg">–</b><span>คะแนนเฉลี่ย</span></div>
+          <div class="kpi"><b id="kDone">0</b><span>ทำแล้ว ≥1 รอบ</span></div>
+          <div class="kpi ok"><b id="kMission">0</b><span>ครบภารกิจ ✅</span></div>
+          <div class="kpi"><b id="kDoing">0</b><span>กำลังทำอยู่</span></div>
+          <div class="kpi"><b id="kAvg">–</b><span>เฉลี่ย (คะแนนดีสุด)</span></div>
           <div class="kpi"><b id="kMax">–</b><span>สูงสุด / ต่ำสุด</span></div>
         </div>
         <div class="tools">
@@ -537,7 +660,7 @@ body.lite .banner::before{display:none}
           <button class="btn ghost sm" id="csvBtn">⬇ CSV</button>
           <span class="muted" style="font-size:12px" id="liveStamp"></span>
         </div>
-        <div class="tablewrap"><table><thead><tr><th>ห้อง</th><th>เลขที่</th><th>ชื่อ-นามสกุล</th><th>สถานะ</th><th>คะแนน</th><th>Simple</th><th>Cont.</th><th>Mixed</th><th>เวลา</th><th>⚠ แท็บ</th><th>ครั้ง</th><th></th></tr></thead><tbody id="liveBody"></tbody></table></div>
+        <div class="tablewrap"><table><thead><tr><th>ห้อง</th><th>เลขที่</th><th>ชื่อ-นามสกุล</th><th>ภารกิจ</th><th>สถานะ</th><th>ล่าสุด</th><th>ดีสุด</th><th>ประวัติคะแนน</th><th>Simple</th><th>Cont.</th><th>Mixed</th><th>เวลา</th><th>⚠ แท็บ</th><th></th></tr></thead><tbody id="liveBody"></tbody></table></div>
       </div>
 
       <div class="apanel" id="ap-roster">
@@ -572,7 +695,8 @@ body.lite .banner::before{display:none}
 
       <div class="apanel" id="ap-set">
         <div class="setrow"><div><b>เปิดให้ทำแบบทดสอบ</b><div class="muted" style="font-size:13px">ปิดเมื่อหมดเวลา นักเรียนจะเริ่มใหม่ไม่ได้</div></div><label class="sw"><input type="checkbox" id="sOpen"><span></span></label></div>
-        <div class="setrow"><div><b>อนุญาตให้ทำซ้ำ</b><div class="muted" style="font-size:13px">ปิด = 1 คนทำได้ 1 ครั้ง (ครูกด “รีเซ็ต” รายคนได้)</div></div><label class="sw"><input type="checkbox" id="sRetake"><span></span></label></div>
+        <div class="setrow"><div><b>🔁 จำนวนรอบขั้นต่ำ (ภารกิจ)</b><div class="muted" style="font-size:13px">นักเรียนต้องทำครบกี่รอบจึงขึ้น “ภารกิจสำเร็จ ✅” บนหน้าแคป</div></div><div class="stepper"><button class="btn ghost sm" id="mrMinus">−</button><b id="mrVal">2</b><button class="btn ghost sm" id="mrPlus">+</button></div></div>
+        <div class="setrow"><div><b>อนุญาตให้ทำหลายรอบ</b><div class="muted" style="font-size:13px">ต้องเปิดไว้ นักเรียนจึงทำรอบถัดไปได้ (ปิด = ทำได้ 1 รอบ)</div></div><label class="sw"><input type="checkbox" id="sRetake"><span></span></label></div>
         <div class="setrow"><div><b>แสดงเฉลยหลังส่ง</b><div class="muted" style="font-size:13px">แนะนำให้ปิดไว้จนกว่าทุกคนจะสอบเสร็จ</div></div><label class="sw"><input type="checkbox" id="sReview"><span></span></label></div>
         <div class="setrow"><div><b>เปลี่ยนรหัส PIN</b><div class="muted" style="font-size:13px">ตัวเลข 4–8 หลัก</div></div><div style="display:flex;gap:8px"><input id="newPin" inputmode="numeric" maxlength="8" style="width:110px;padding:9px;border-radius:10px;background:#0b1130;border:1px solid var(--line);color:var(--ink)"><button class="btn ghost sm" id="pinSave">บันทึก</button></div></div>
         <div class="note" id="gasNote"></div>
@@ -687,7 +811,7 @@ const LS = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
   del(k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
-const KEY = { IMAGES: 'pcp_images_v1', IMGCACHE: 'pcp_img_cache_v1', SESSION: 'pcp_session_v1', ROSTER: 'pcp_roster_v1', RESULTS: 'pcp_results_v1', SETTINGS: 'pcp_settings_v1', PENDING: 'pcp_pending_v1', CACHE: 'pcp_roster_cache_v1' };
+const KEY = { HIST: 'pcp_hist_v1', IMAGES: 'pcp_images_v1', IMGCACHE: 'pcp_img_cache_v1', SESSION: 'pcp_session_v1', ROSTER: 'pcp_roster_v1', RESULTS: 'pcp_results_v1', SETTINGS: 'pcp_settings_v1', PENDING: 'pcp_pending_v1', CACHE: 'pcp_roster_cache_v1' };
 function hashStr(str) { let h = 1779033703 ^ str.length; for (let i = 0; i < str.length; i++) { h = Math.imul(h ^ str.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); } h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return (h ^= h >>> 16) >>> 0; }
 function rng(seed) { let a = seed >>> 0; return function () { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 function shuffle(arr, r) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -817,7 +941,7 @@ function rankOf(p) {
 /* ============================== BACKEND ============================== */
 const APP = {
   online: !!CONFIG.GAS_URL,
-  roster: [], settings: { examOpen: true, allowRetake: false, showReview: false, theme: 'midnight' }, images: {},
+  roster: [], settings: { examOpen: true, allowRetake: true, showReview: false, theme: 'midnight', minRounds: 2 }, images: {},
   room: '', session: null, timerT: null, progT: null, pin: null, pollT: null, liveRows: [], liveSig: ''
 };
 async function gas(action, data) {
@@ -834,7 +958,7 @@ async function gas(action, data) {
   } catch (e) { return { ok: false, error: 'network' }; }
   finally { clearTimeout(to); }
 }
-const BACKEND_VERSION = 2;
+const BACKEND_VERSION = 3;
 function errTH(e) {
   return ({
     unknown_action: 'Code.gs ยังเป็นเวอร์ชันเก่า → Deploy › Manage deployments › ✏️ › Version: New version',
@@ -844,19 +968,20 @@ function errTH(e) {
     bad_response: 'Apps Script ตอบกลับผิดรูปแบบ — ลอง Deploy New version อีกครั้ง',
     pin: 'PIN ไม่ถูกต้อง (อาจมีการเปลี่ยน PIN) — ออกแล้วเข้าแผงครูใหม่',
     busy: 'ระบบกำลังยุ่ง ลองใหม่อีกครั้ง',
-    bad_theme: 'ธีมไม่ถูกต้อง', bad_slot: 'ตำแหน่งรูปไม่ถูกต้อง', bad_url: 'ลิงก์รูปต้องขึ้นต้นด้วย https://',
+    bad_theme: 'ธีมไม่ถูกต้อง', bad_rounds: 'จำนวนรอบต้องอยู่ระหว่าง 1–10', bad_slot: 'ตำแหน่งรูปไม่ถูกต้อง', bad_url: 'ลิงก์รูปต้องขึ้นต้นด้วย https://',
     bad_image: 'รองรับเฉพาะ JPG / PNG / GIF / WEBP', too_big: 'ไฟล์ใหญ่เกิน 8 MB', empty: 'ไม่มีรายชื่อให้บันทึก'
   })[e] || ('ข้อผิดพลาด: ' + (e || 'ไม่ทราบสาเหตุ'));
 }
 function failModal(title, e) {
   modal('⚠️ ' + title, '<p>' + esc(errTH(e)) + '</p><p class="muted" style="font-size:12px">รหัส: ' + esc(e || '-') + '</p>', [{ label: 'ตกลง', value: 1, cls: 'gold' }]);
 }
-function localSettings() { return Object.assign({ examOpen: true, allowRetake: false, showReview: false, theme: 'midnight', pin: CONFIG.LOCAL_PIN }, LS.get(KEY.SETTINGS, {})); }
+function localSettings() { return Object.assign({ examOpen: true, allowRetake: true, showReview: false, theme: 'midnight', minRounds: 2, pin: CONFIG.LOCAL_PIN }, LS.get(KEY.SETTINGS, {})); }
 /* ---------- images & theme ---------- */
 const THEMES = [['midnight', 'Midnight Gold', '#ffcf6e'], ['aurora', 'Aurora', '#9d8cff'], ['sakura', 'Sakura', '#ff7eab'], ['ocean', 'Ocean', '#38aeff'], ['emerald', 'Emerald', '#4fd18b']];
 function setImages(map) { APP.images = map || {}; LS.set(KEY.IMGCACHE, APP.online ? APP.images : {}); applyImages(); }
 function applyImages() {
   const I = APP.images || {};
+  const sr = document.getElementById('statRounds'); if (sr) sr.textContent = minRounds();
   document.body.dataset.theme = (APP.settings && APP.settings.theme) || 'midnight';
   const lg = $('#logoImg'); if (I.logo) { if (lg.getAttribute('src') !== I.logo) lg.src = I.logo; lg.style.display = 'block'; $('#brandDot').style.display = 'none'; } else { lg.style.display = 'none'; lg.removeAttribute('src'); $('#brandDot').style.display = ''; }
   const bn = $('#banner'), bi = $('#bannerImg'); if (I.banner) { if (bi.getAttribute('src') !== I.banner) bi.src = I.banner; bn.classList.add('on'); } else { bn.classList.remove('on'); bi.removeAttribute('src'); }
@@ -984,28 +1109,42 @@ async function pickStudent(st) {
   $('#rAvatar').textContent = st.no;
   $('#rName').textContent = fullName(st);
   $('#rMeta').textContent = st.room + ' · เลขที่ ' + st.no;
+  renderRulesMission(st);
   show('rules');
+}
+function renderRulesMission(st) {
+  const h = histCache(stuKey(st)), need = minRounds(), done = h.length;
+  $$('.minR').forEach(e => e.textContent = need);
+  $('#rMission').innerHTML = '<div class="rm-l"><span>รอบที่จะทำ</span><b>' + (done + 1) + '</b></div><div class="rm-r"><div class="rm-dots">' + Array.from({ length: Math.max(need, done) }, (_, i) => '<i class="' + (i < done ? 'on' : '') + '">' + (i < done ? 'R' + (i + 1) + ' · ' + h[i] : 'R' + (i + 1)) + '</i>').join('') + '</div><small>' + (done >= need ? '✅ ครบ ' + need + ' รอบแล้ว — ทำเพิ่มเพื่อเก็บคะแนนให้สูงขึ้นได้' : 'ภารกิจ: ทำให้ครบ ' + need + ' รอบ (ทำแล้ว ' + done + ')') + '</small></div>';
 }
 
 /* ============================== START ============================== */
 function buildSession(st, attempt) {
-  const key = stuKey(st), r = rng(hashStr(key + '#' + attempt));
+  // each student gets a personal shuffled pool per level; round N takes the next window of it,
+  // so consecutive rounds never repeat a question and 3 rounds cover all 60
+  const key = stuKey(st), base = rng(hashStr(key + '#pool')), r = rng(hashStr(key + '#' + attempt));
   const qids = [];
   ['E', 'M', 'H'].forEach(lv => {
-    const pool = shuffle(BANK.filter(q => q.lv === lv).map(q => q.id), r);
-    qids.push(...pool.slice(0, CONFIG.PICK[lv]));
+    const pool = shuffle(BANK.filter(q => q.lv === lv).map(q => q.id), base);
+    const n = CONFIG.PICK[lv], L = pool.length, st0 = ((attempt - 1) * n) % L, pick = [];
+    for (let i = 0; i < n; i++) pick.push(pool[(st0 + i) % L]);
+    qids.push(...shuffle(pick, r));
   });
   const opt = qids.map(() => shuffle([0, 1, 2, 3], r));
   return { v: 1, key, student: st, attempt, qids, opt, ans: Array(TOTAL).fill(null), idx: 0, startedAt: Date.now(), violations: 0, finished: false };
 }
-$('#startBtn').onclick = async () => {
-  const st = APP.picked; if (!st) return show('pick');
-  const btn = $('#startBtn'); if (btn.disabled) return;
+$('#startBtn').onclick = () => beginRound(APP.picked, $('#startBtn'));
+function histCache(key, h) { const m = LS.get(KEY.HIST, {}); if (h) { m[key] = h; LS.set(KEY.HIST, m); } return m[key] || []; }
+function minRounds() { const n = parseInt(APP.settings.minRounds, 10); return n >= 1 && n <= 10 ? n : 2; }
+async function beginRound(st, btn) {
+  if (!st) return show('pick');
+  if (btn.disabled) return;
+  const label = btn.innerHTML;
   btn.disabled = true; btn.innerHTML = '<span class="spin"></span> กำลังเตรียมข้อสอบ…';
   try {
     const key = stuKey(st);
     const existing = LS.get(KEY.SESSION, null);
-    let attempt = 1, prevViolations = 0;
+    let attempt = 1, prevViolations = 0, history = [];
     if (APP.online) {
       const r = await gas('start', { key, room: st.room, no: st.no, name: fullName(st) });
       if (!r.ok) {
@@ -1018,6 +1157,7 @@ $('#startBtn').onclick = async () => {
         return show('home');
       }
       attempt = +r.attempt || 1; prevViolations = +r.violations || 0;
+      history = Array.isArray(r.history) ? r.history.map(Number) : histCache(key);
     } else {
       const s = localSettings();
       if (!s.examOpen) { toast('⛔ ครูยังไม่เปิดให้ทำแบบทดสอบ', true); return; }
@@ -1028,17 +1168,20 @@ $('#startBtn').onclick = async () => {
       }
       attempt = prev ? (prev.status === 'done' ? (prev.attempts || 1) + 1 : (prev.attempts || 1)) : 1;
       prevViolations = prev ? (prev.violations || 0) : 0;
+      history = prev && prev.history ? prev.history.slice() : (prev && prev.status === 'done' && prev.score != null ? [prev.score] : []);
       res[key] = Object.assign(prev || {}, { key, room: st.room, no: st.no, name: fullName(st), status: 'doing', progress: 0, attempts: attempt, startedAt: new Date().toLocaleString('th-TH'), violations: prevViolations });
       if (prev && prev.status === 'done') { delete res[key].score; delete res[key].bd; delete res[key].dur; }
       LS.set(KEY.RESULTS, res);
     }
     if (existing && existing.key === key && existing.attempt === attempt && !existing.finished && existing.qids && existing.qids.length === TOTAL) APP.session = existing;
     else { APP.session = buildSession(st, attempt); APP.session.violations = prevViolations; }
+    APP.session.history = history.slice(0, attempt - 1);
+    histCache(key, APP.session.history);
     LS.set(KEY.SESSION, APP.session);
     await countdown();
     startQuizUI();
-  } finally { btn.disabled = false; btn.textContent = 'เริ่มทำข้อสอบ'; }
-};
+  } finally { btn.disabled = false; btn.innerHTML = label; }
+}
 
 /* ============================== QUIZ ============================== */
 const LETTERS = ['A', 'B', 'C', 'D'];
@@ -1048,6 +1191,7 @@ function startQuizUI() {
   show('quiz');
   const s = APP.session;
   $('#qWho').textContent = fullName(s.student) + ' · ' + s.student.room + ' · เลขที่ ' + s.student.no;
+  $('#qRound').textContent = '🔁 รอบที่ ' + (s.attempt || 1);
   clearInterval(APP.timerT);
   APP.timerT = setInterval(() => { if (APP.session && !APP.session.finished) $('#timer').textContent = fmtTime((Date.now() - APP.session.startedAt) / 1000); }, 1000);
   $('#timer').textContent = fmtTime((Date.now() - s.startedAt) / 1000);
@@ -1143,12 +1287,16 @@ async function finishExam() {
   const payload = { key: s.key, room: s.student.room, no: s.student.no, name: fullName(s.student), attempt: s.attempt, score: s.result.score, total: TOTAL, pct: s.result.pct,
     S: s.result.bd.S.join('/'), C: s.result.bd.C.join('/'), X: s.result.bd.X.join('/'), E: s.result.lv.E.join('/'), M: s.result.lv.M.join('/'), H: s.result.lv.H.join('/'),
     dur: s.result.dur, violations: s.violations, answers: s.result.answers };
+  s.result.history = (s.history || []).slice(0, s.attempt - 1); s.result.history[s.attempt - 1] = s.result.score;
+  for (let i = 0; i < s.attempt; i++) if (s.result.history[i] == null) s.result.history[i] = 0;
+  saveSession(); histCache(s.key, s.result.history);
   if (APP.online) {
     const r = await gas('finish', payload);
+    if (r.ok && Array.isArray(r.history)) { s.result.history = r.history.map(Number); saveSession(); histCache(s.key, s.result.history); }
     if (!r.ok) { const p = LS.get(KEY.PENDING, []); if (!p.some(x => x.key === payload.key && x.attempt === payload.attempt)) p.push(payload); LS.set(KEY.PENDING, p); }
   } else {
     const res = LS.get(KEY.RESULTS, {});
-    res[s.key] = Object.assign(res[s.key] || {}, { key: s.key, room: s.student.room, no: s.student.no, name: fullName(s.student), status: 'done', progress: TOTAL, score: s.result.score, bd: s.result.bd, dur: s.result.dur, violations: s.violations, attempts: s.attempt, finishedAt: s.result.at });
+    res[s.key] = Object.assign(res[s.key] || {}, { key: s.key, room: s.student.room, no: s.student.no, name: fullName(s.student), status: 'done', progress: TOTAL, score: s.result.score, history: s.result.history, best: Math.max(...s.result.history), bd: s.result.bd, dur: s.result.dur, violations: s.violations, attempts: s.attempt, finishedAt: s.result.at });
     LS.set(KEY.RESULTS, res);
   }
   if (APP.online) await refreshInit();
@@ -1168,19 +1316,46 @@ function renderPending() { const s = APP.session, p = LS.get(KEY.PENDING, []); $
 /* ============================== RESULT ============================== */
 function verdict(p) { return p >= 80 ? '🏆 ยอดเยี่ยมมาก!' : p >= 60 ? '🌟 ดีมาก!' : p >= 40 ? '👍 พื้นฐานดี' : '🌱 เริ่มต้นได้ — ไปเรียนรู้ด้วยกัน!'; }
 function barHTML(label, c, t, color) { const p = t ? Math.round(c / t * 100) : 0; return '<div class="bar"><div class="lab"><span>' + label + '</span><span>' + c + '/' + t + '</span></div><div class="tr"><div class="fl" data-w="' + p + '" style="background:' + color + '"></div></div></div>'; }
+function roundSvg(done, need) {
+  const R = 98, C = 110, segs = Math.max(need, 1), gap = segs > 1 ? 7 : 0, out = [];
+  const arc = (a0, a1) => { const p = a => [C + R * Math.sin(a * Math.PI / 180), C - R * Math.cos(a * Math.PI / 180)], s0 = p(a0), s1 = p(a1); return 'M' + s0[0].toFixed(1) + ' ' + s0[1].toFixed(1) + ' A' + R + ' ' + R + ' 0 ' + (a1 - a0 > 180 ? 1 : 0) + ' 1 ' + s1[0].toFixed(1) + ' ' + s1[1].toFixed(1); };
+  for (let i = 0; i < segs; i++) {
+    const a0 = i * 360 / segs + gap / 2, a1 = (i + 1) * 360 / segs - gap / 2 - (segs === 1 ? 0.01 : 0);
+    out.push('<path d="' + arc(a0, a1) + '" fill="none" stroke="' + (i < done ? 'url(#rmg)' : 'rgba(255,255,255,.1)') + '" stroke-width="14" stroke-linecap="round" class="' + (i < done ? 'seg on' : 'seg') + '" style="animation-delay:' + (0.25 + i * 0.18) + 's"/>');
+  }
+  return '<defs><linearGradient id="rmg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="var(--gold)"/><stop offset="1" stop-color="var(--teal)"/></linearGradient><radialGradient id="rmf" cx="50%" cy="35%"><stop offset="0" stop-color="rgba(255,255,255,.14)"/><stop offset="1" stop-color="rgba(255,255,255,0)"/></radialGradient></defs><circle cx="110" cy="110" r="84" fill="url(#rmf)" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/>' + out.join('');
+}
+let capClockT;
+function tickCapTime() { const d = new Date(); $('#capTime').innerHTML = '📅 ' + d.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' }) + '<br><b>🕒 ' + d.toLocaleTimeString('th-TH', { hour12: false }) + '</b>'; }
 function showResult() {
   const s = APP.session, r = s.result; show('result');
+  const hist = (r.history && r.history.length ? r.history : [r.score]).map(Number), need = minRounds(), done = hist.length, round = s.attempt || done;
   const ri = $('#resImg'), ru = (APP.images || {}).result; if (ru) { ri.src = ru; ri.style.display = 'block'; } else ri.style.display = 'none';
+  const cl = $('#capLogo'), lu = (APP.images || {}).logo; if (lu) { cl.src = lu; cl.style.display = 'block'; } else cl.style.display = 'none';
+  $('#roundNum').textContent = round;
+  $('#roundSvg').innerHTML = roundSvg(Math.min(done, need), need);
+  const ok = done >= need, m = $('#mission');
+  m.className = 'mission ' + (ok ? 'ok' : 'wait');
+  m.innerHTML = ok ? '<span class="mi">✅</span><div><b>ภารกิจสำเร็จ! ทำครบ ' + done + '/' + need + ' รอบ</b><small>แคปหน้าจอนี้ส่งครูได้เลย 📸</small></div><span class="stamp">PASSED</span>'
+    : '<span class="mi">⏳</span><div><b>ทำแล้ว ' + done + '/' + need + ' รอบ — เหลืออีก ' + (need - done) + ' รอบ</b><small>ทำให้ครบก่อน แล้วค่อยแคปหน้าจอส่งครู</small></div>';
+  const best = Math.max(...hist);
+  $('#roundsRow').innerHTML = hist.map((v, i) => '<div class="rchip' + (i === hist.length - 1 ? ' cur' : '') + (v === best && hist.length > 1 ? ' best' : '') + '" style="animation-delay:' + (0.5 + i * 0.08) + 's"><span>รอบ ' + (i + 1) + '</span><b>' + v + '<small>/' + TOTAL + '</small></b>' + (v === best && hist.length > 1 ? '<em>⭐ ดีสุด</em>' : '') + '</div>').join('')
+    + (done < need ? Array.from({ length: need - done }, (_, k) => '<div class="rchip todo"><span>รอบ ' + (done + k + 1) + '</span><b>?</b></div>').join('') : '');
+  clearInterval(capClockT); tickCapTime(); capClockT = setInterval(() => { if ($('#scr-result').classList.contains('on')) tickCapTime(); else clearInterval(capClockT); }, 1000);
+  const nb = $('#nextRound');
+  nb.style.display = APP.settings.allowRetake === false ? 'none' : '';
+  nb.innerHTML = '🔁 ทำรอบที่ ' + (round + 1);
+  nb.classList.toggle('pulse-cta', !ok);
+  $('#resPct').textContent = r.pct + '%';
   countUp($('#resScore'), r.score, 1200); $('#resOf').textContent = '/ ' + TOTAL;
   const rk = rankOf(r.pct), rb = $('#resRank'); rb.textContent = rk[0]; rb.style.background = rk[1]; rb.style.color = rk[2];
   if (APP.celebrated !== s.key + '#' + s.attempt) { APP.celebrated = s.key + '#' + s.attempt; setTimeout(() => { if (r.pct >= 50) { SFX.fanfare(); confetti(r.pct >= 80); } else SFX.soft(); }, 400); }
   $('#resVerdict').textContent = verdict(r.pct);
   $('#resName').textContent = fullName(s.student);
-  $('#resMeta').textContent = s.student.room + ' · เลขที่ ' + s.student.no + ' · ใช้เวลา ' + fmtTime(r.dur) + ' · ' + r.at + (s.violations ? ' · ออกจากหน้า ' + s.violations + ' ครั้ง' : '');
+  $('#resMeta').innerHTML = '<span>🏫 ' + esc(s.student.room) + '</span><span>🔢 เลขที่ ' + esc(s.student.no) + '</span><span>⏱ ' + fmtTime(r.dur) + '</span>' + (s.violations ? '<span class="warnc">⚠ ออกจากหน้า ' + s.violations + '</span>' : '');
   $('#barsT').innerHTML = barHTML('Simple ✔', r.bd.S[0], r.bd.S[1], 'linear-gradient(90deg,#3ee6c4,#22b89c)') + barHTML('Continuous ⏳', r.bd.C[0], r.bd.C[1], 'linear-gradient(90deg,#ff9db5,#ff6f91)') + barHTML('Mixed 🧩', r.bd.X[0], r.bd.X[1], 'linear-gradient(90deg,#a99cff,#8b7bff)');
   $('#barsL').innerHTML = barHTML('ง่าย', r.lv.E[0], r.lv.E[1], '#35d49a') + barHTML('กลาง', r.lv.M[0], r.lv.M[1], '#ffcf6e') + barHTML('ยาก', r.lv.H[0], r.lv.H[1], '#ff6f91');
   requestAnimationFrame(() => setTimeout(() => {
-    $('#resArc').setAttribute('stroke-dashoffset', (464.96 * (1 - r.score / TOTAL)).toFixed(2));
     $$('#scr-result .fl').forEach(f => f.style.width = f.dataset.w + '%');
   }, 60));
   const rc = $('#reviewCard');
@@ -1198,6 +1373,7 @@ function showResult() {
   renderPending();
 }
 $('#toHome').onclick = () => { checkResume(); show('home'); };
+$('#nextRound').onclick = () => { const s = APP.session; if (!s) return; APP.picked = s.student; beginRound(s.student, $('#nextRound')); };
 
 /* save result image (pure canvas, no library) */
 function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
@@ -1216,41 +1392,62 @@ function drawResultImage(imgs) {
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const ctx = c.getContext('2d'); if (!ctx) return null;
   const F = '"Sarabun","Noto Sans Thai","Leelawadee UI","Thonburi",Tahoma,sans-serif';
-  let g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#141b4a'); g.addColorStop(1, '#070b1f'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = 'rgba(255,207,110,.10)'; ctx.beginPath(); ctx.arc(W - 80, 90, 260, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = 'rgba(62,230,196,.08)'; ctx.beginPath(); ctx.arc(60, H - 60, 240, 0, Math.PI * 2); ctx.fill();
-  try { if (imgs.logo) drawFit(ctx, imgs.logo, 50, 40, 110, 110); if (imgs.result) drawFit(ctx, imgs.result, W - 210, 30, 170, 170); } catch (e) {}
+  const css = getComputedStyle(document.body), cv = (n, d) => (css.getPropertyValue(n) || d).trim() || d;
+  const GOLD = cv('--gold', '#ffcf6e'), GOLD2 = cv('--gold2', '#ffb23f'), TEAL = cv('--teal', '#3ee6c4'), BG = cv('--bg', '#070b1f'), PANEL = cv('--panel', '#10173a');
+  const hist = (r.history && r.history.length ? r.history : [r.score]).map(Number), need = minRounds(), done = hist.length, round = s.attempt || done, ok = done >= need, best = Math.max(...hist);
+  // background
+  let g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, PANEL); g.addColorStop(1, BG); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.globalAlpha = .16; ctx.fillStyle = GOLD; ctx.beginPath(); ctx.arc(W - 60, 120, 300, 0, 7); ctx.fill(); ctx.fillStyle = TEAL; ctx.beginPath(); ctx.arc(40, H - 80, 280, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
+  ctx.strokeStyle = 'rgba(255,255,255,.12)'; ctx.lineWidth = 3; rr(ctx, 24, 24, W - 48, H - 48, 40); ctx.stroke();
+  try { if (imgs.logo) drawFit(ctx, imgs.logo, 60, 56, 96, 96); if (imgs.result) drawFit(ctx, imgs.result, W - 220, 40, 160, 160); } catch (e) {}
+  ctx.textAlign = 'left'; const hx = imgs.logo ? 176 : 64;
+  ctx.fillStyle = TEAL; ctx.font = '800 26px ' + F; ctx.fillText('PERFECT CLOCK · แบบฝึกหัด', hx, 92);
+  ctx.fillStyle = '#fff'; ctx.font = '900 40px ' + F; ctx.fillText('Present Perfect', hx, 140);
+  ctx.fillStyle = 'rgba(255,255,255,.65)'; ctx.font = '700 26px ' + F; ctx.fillText('Simple vs Continuous', hx, 176);
+  // ROUND medallion
+  const cx = W / 2, cy = 410, R = 165;
+  g = ctx.createRadialGradient(cx, cy - 60, 20, cx, cy, R); g.addColorStop(0, 'rgba(255,255,255,.16)'); g.addColorStop(1, 'rgba(255,255,255,.02)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R - 22, 0, 7); ctx.fill();
+  const segs = Math.max(need, 1), gap = segs > 1 ? 0.1 : 0; ctx.lineWidth = 26; ctx.lineCap = 'round';
+  for (let i = 0; i < segs; i++) {
+    const a0 = -Math.PI / 2 + i * 2 * Math.PI / segs + gap, a1 = -Math.PI / 2 + (i + 1) * 2 * Math.PI / segs - gap;
+    if (i < Math.min(done, need)) { g = ctx.createLinearGradient(cx - R, cy - R, cx + R, cy + R); g.addColorStop(0, GOLD); g.addColorStop(1, TEAL); ctx.strokeStyle = g; } else ctx.strokeStyle = 'rgba(255,255,255,.12)';
+    ctx.beginPath(); ctx.arc(cx, cy, R, a0, a1 - (segs === 1 ? 0.001 : 0)); ctx.stroke();
+  }
   ctx.textAlign = 'center';
-  ctx.fillStyle = '#3ee6c4'; ctx.font = '800 30px ' + F; ctx.fillText('PRETEST · ผลแบบทดสอบก่อนเรียน', W / 2, 110);
-  g = ctx.createLinearGradient(200, 0, 880, 0); g.addColorStop(0, '#ffffff'); g.addColorStop(.5, '#ffcf6e'); g.addColorStop(1, '#ffb23f');
-  ctx.fillStyle = g; ctx.font = '900 64px ' + F; ctx.fillText('Present Perfect', W / 2, 190);
-  ctx.font = '800 36px ' + F; ctx.fillStyle = '#3ee6c4'; ctx.fillText('Simple', W / 2 - 150, 248); ctx.fillStyle = '#9aa3c7'; ctx.fillText('vs', W / 2, 248); ctx.fillStyle = '#ff9db5'; ctx.fillText('Continuous', W / 2 + 175, 248);
-  ctx.fillStyle = 'rgba(255,255,255,.06)'; rr(ctx, 80, 290, W - 160, 150, 28); ctx.fill();
-  ctx.fillStyle = '#fff'; ctx.font = '900 48px ' + F; ctx.fillText(fullName(s.student), W / 2, 360);
-  ctx.fillStyle = '#9aa3c7'; ctx.font = '600 30px ' + F; ctx.fillText(s.student.room + '  ·  เลขที่ ' + s.student.no + '  ·  ครั้งที่ ' + s.attempt, W / 2, 410);
-  const cx = W / 2, cy = 640, R = 150;
-  ctx.lineWidth = 26; ctx.strokeStyle = 'rgba(255,255,255,.08)'; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
-  g = ctx.createLinearGradient(cx - R, 0, cx + R, 0); g.addColorStop(0, '#ffcf6e'); g.addColorStop(1, '#3ee6c4');
-  ctx.strokeStyle = g; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.max(r.score / TOTAL, 0.001)); ctx.stroke();
-  ctx.fillStyle = '#fff'; ctx.font = '900 120px ' + F; ctx.fillText(String(r.score), cx, cy + 30);
-  ctx.fillStyle = '#9aa3c7'; ctx.font = '700 34px ' + F; ctx.fillText('/ ' + TOTAL + '  (' + r.pct + '%)', cx, cy + 82);
-  ctx.fillStyle = '#ffcf6e'; ctx.font = '900 44px ' + F; ctx.fillText(rankOf(r.pct)[0] + '  ·  ' + verdict(r.pct), W / 2, 870);
-  const rows = [['Simple ✔', r.bd.S, '#3ee6c4'], ['Continuous ⏳', r.bd.C, '#ff6f91'], ['Mixed 🧩', r.bd.X, '#8b7bff'], ['ง่าย / กลาง / ยาก', null, '#ffcf6e']];
-  let y = 930; ctx.textAlign = 'left';
-  rows.forEach(([lab, v, col]) => {
-    ctx.fillStyle = '#eef1ff'; ctx.font = '700 30px ' + F; ctx.fillText(lab, 110, y + 6);
-    if (v) {
-      ctx.fillStyle = 'rgba(255,255,255,.08)'; rr(ctx, 440, y - 18, 420, 28, 14); ctx.fill();
-      ctx.fillStyle = col; rr(ctx, 440, y - 18, Math.max(28, 420 * (v[1] ? v[0] / v[1] : 0)), 28, 14); ctx.fill();
-      ctx.fillStyle = '#eef1ff'; ctx.textAlign = 'right'; ctx.fillText(v[0] + '/' + v[1], W - 110, y + 6); ctx.textAlign = 'left';
-    } else {
-      ctx.fillStyle = col; ctx.textAlign = 'right'; ctx.fillText(r.lv.E.join('/') + '   ' + r.lv.M.join('/') + '   ' + r.lv.H.join('/'), W - 110, y + 6); ctx.textAlign = 'left';
-    }
-    y += 72;
-  });
-  ctx.textAlign = 'center'; ctx.fillStyle = '#9aa3c7'; ctx.font = '600 26px ' + F;
-  ctx.fillText('⏱ ' + fmtTime(r.dur) + '   ·   ' + r.at + (s.violations ? '   ·   ⚠ ออกจากหน้า ' + s.violations + ' ครั้ง' : ''), W / 2, H - 110);
-  ctx.fillStyle = '#ffcf6e'; ctx.font = '800 28px ' + F; ctx.fillText('By T.OAT · ' + CONFIG.SCHOOL, W / 2, H - 60);
+  ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.font = '800 32px ' + F; ctx.fillText('รอบที่', cx, cy - 92);
+  g = ctx.createLinearGradient(cx - 80, cy - 90, cx + 80, cy + 80); g.addColorStop(0, '#ffffff'); g.addColorStop(.5, GOLD); g.addColorStop(1, GOLD2);
+  ctx.fillStyle = g; ctx.font = '900 ' + (round >= 10 ? 130 : 160) + 'px ' + F; ctx.fillText(String(round), cx, cy + 62);
+  ctx.fillStyle = TEAL; ctx.font = '900 26px ' + F; ctx.fillText('R O U N D', cx, cy + 108);
+  // name + score
+  ctx.fillStyle = '#fff'; ctx.font = '900 50px ' + F; ctx.fillText(fullName(s.student), cx, 660);
+  ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.font = '700 30px ' + F; ctx.fillText(s.student.room + '   ·   เลขที่ ' + s.student.no, cx, 708);
+  ctx.fillStyle = '#fff'; ctx.font = '900 92px ' + F; const sc = String(r.score); const sw = ctx.measureText(sc).width;
+  ctx.font = '800 40px ' + F; const tw = ctx.measureText(' / ' + TOTAL + '  ·  ' + r.pct + '%').width; const sx = cx - (sw + tw) / 2;
+  ctx.textAlign = 'left'; ctx.font = '900 92px ' + F; ctx.fillStyle = GOLD; ctx.fillText(sc, sx, 815);
+  ctx.font = '800 40px ' + F; ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.fillText(' / ' + TOTAL + '  ·  ' + r.pct + '%', sx + sw, 815);
+  ctx.textAlign = 'center'; ctx.fillStyle = GOLD; ctx.font = '900 34px ' + F; ctx.fillText(rankOf(r.pct)[0] + '  ·  ' + verdict(r.pct), cx, 870);
+  // mission ribbon
+  g = ctx.createLinearGradient(80, 0, W - 80, 0);
+  if (ok) { g.addColorStop(0, '#1fbf86'); g.addColorStop(1, '#3ee6c4'); } else { g.addColorStop(0, '#ff9f43'); g.addColorStop(1, '#ffcf6e'); }
+  ctx.fillStyle = g; rr(ctx, 80, 910, W - 160, 112, 30); ctx.fill();
+  ctx.fillStyle = ok ? '#04241e' : '#2a1800'; ctx.font = '900 42px ' + F;
+  ctx.fillText(ok ? '✅ ภารกิจสำเร็จ · ทำครบ ' + done + '/' + need + ' รอบ' : '⏳ ทำแล้ว ' + done + '/' + need + ' รอบ · เหลืออีก ' + (need - done) + ' รอบ', cx, 982);
+  // round chips
+  const show = hist.slice(-6), off = hist.length - show.length, n = Math.max(show.length + (ok ? 0 : Math.min(need - done, 6 - show.length)), 1);
+  const cw = Math.min(200, (W - 160 - (n - 1) * 16) / n), total = n * cw + (n - 1) * 16; let x = cx - total / 2;
+  for (let i = 0; i < n; i++, x += cw + 16) {
+    const real = i < show.length, v = real ? show[i] : null, isCur = real && i === show.length - 1, isBest = real && v === best && hist.length > 1;
+    ctx.fillStyle = isCur ? 'rgba(255,207,110,.18)' : 'rgba(255,255,255,.07)'; rr(ctx, x, 1060, cw, 130, 24); ctx.fill();
+    ctx.lineWidth = 3; ctx.strokeStyle = isCur ? GOLD : 'rgba(255,255,255,.12)'; rr(ctx, x, 1060, cw, 130, 24); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.font = '700 24px ' + F; ctx.fillText('รอบ ' + (off + i + 1), x + cw / 2, 1098);
+    ctx.fillStyle = real ? '#fff' : 'rgba(255,255,255,.35)'; ctx.font = '900 46px ' + F; ctx.fillText(real ? v + '/' + TOTAL : '?', x + cw / 2, 1152);
+    if (isBest) { ctx.fillStyle = GOLD; ctx.font = '800 20px ' + F; ctx.fillText('⭐ ดีสุด', x + cw / 2, 1180); }
+  }
+  ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.font = '600 24px ' + F;
+  const d = new Date();
+  ctx.fillText('📅 ' + d.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' }) + '  ' + d.toLocaleTimeString('th-TH', { hour12: false }) + '   ·   ⏱ ' + fmtTime(r.dur) + (s.violations ? '   ·   ⚠ ออกจากหน้า ' + s.violations : ''), cx, 1250);
+  ctx.fillStyle = GOLD; ctx.font = '800 26px ' + F; ctx.fillText('By T.OAT · ' + CONFIG.SCHOOL, cx, 1294);
   try { return c.toDataURL('image/png'); } catch (e) { return null; }
 }
 $('#saveImg').onclick = async () => {
@@ -1263,7 +1460,7 @@ $('#saveImg').onclick = async () => {
     if (!url && (lg || rs)) url = drawResultImage({});
   } finally { b.disabled = false; }
   if (!url) return toast('สร้างรูปไม่สำเร็จ ลองแคปหน้าจอแทนนะ', true);
-  const fn = 'pretest_' + APP.session.student.room.replace(/[^\w฀-๿]/g, '') + '_' + APP.session.student.no + '.png';
+  const fn = 'round' + (APP.session.attempt || 1) + '_' + APP.session.student.room.replace(/[^\w฀-๿]/g, '') + '_' + APP.session.student.no + '.png';
   modal('📸 รูปผลสอบ', '<img src="' + url + '" alt="ผลสอบ" style="width:100%;border-radius:12px;display:block"><p class="muted" style="font-size:13px;margin:10px 0 0">iPad: กดค้างที่รูป → “บันทึกไปยังรูปภาพ” · Chromebook: กดปุ่มดาวน์โหลด</p>',
     [{ label: 'ปิด', value: 0 }, { label: '⬇ ดาวน์โหลด', value: '__keep', cls: 'gold' }]);
   const dl = $$('#mbox .mbtns button')[1];
@@ -1285,7 +1482,7 @@ $('#adminOpen').onclick = async () => {
 };
 function enterAdmin() {
   show('admin'); switchTab('live');
-  if (APP.online) refreshInit().then(ok => { if (ok && APP.backendVersion < BACKEND_VERSION) modal('⚠️ Code.gs ยังเป็นเวอร์ชันเก่า', '<p>ระบบรูปภาพและธีมจะบันทึกไม่ได้จนกว่าจะอัปเดต</p><ol style="padding-left:20px;line-height:1.8"><li>เปิด Apps Script → ลบโค้ดเดิม วาง <b>Code.gs ตัวใหม่</b> → บันทึก</li><li>กด ▶ Run ฟังก์ชัน <b>setup</b> → อนุญาตสิทธิ์ (Drive)</li><li>Deploy → Manage deployments → ✏️ → Version: <b>New version</b> → Deploy</li></ol><p class="muted">URL เดิมใช้ต่อได้ ไม่ต้องแก้ index.html</p>', [{ label: 'เข้าใจแล้ว', value: 1, cls: 'gold' }]); });
+  if (APP.online) refreshInit().then(ok => { if (ok && APP.backendVersion < BACKEND_VERSION) modal('⚠️ Code.gs ยังเป็นเวอร์ชันเก่า', '<p>ระบบนับรอบ/ประวัติคะแนน รูปภาพ และธีม จะทำงานไม่ครบจนกว่าจะอัปเดต</p><ol style="padding-left:20px;line-height:1.8"><li>เปิด Apps Script → ลบโค้ดเดิม วาง <b>Code.gs ตัวใหม่</b> → บันทึก</li><li>กด ▶ Run ฟังก์ชัน <b>setup</b> → อนุญาตสิทธิ์ (Drive)</li><li>Deploy → Manage deployments → ✏️ → Version: <b>New version</b> → Deploy</li></ol><p class="muted">URL เดิมใช้ต่อได้ ไม่ต้องแก้ index.html</p>', [{ label: 'เข้าใจแล้ว', value: 1, cls: 'gold' }]); });
   $('#gasNote').innerHTML = APP.online ? '🟢 เชื่อมต่อ Google Sheets แล้ว — รายชื่อ/ผลสอบ/การตั้งค่า เก็บในชีตของครู ใช้ได้ทุกเครื่อง' : '🟡 <b>โหมดออฟไลน์</b> — ข้อมูลเก็บเฉพาะเครื่องนี้ ใส่ GAS_URL ในไฟล์ index.html เพื่อให้นักเรียนทุกเครื่องเห็นรายชื่อเดียวกันและส่งคะแนนถึงครู';
   $('#rosterWhere').textContent = APP.online ? '· บันทึกลงชีต “Roster” (ครูพิมพ์ในชีตโดยตรงก็ได้)' : '· (ออฟไลน์: บันทึกเฉพาะเครื่องนี้)';
 }
@@ -1306,13 +1503,14 @@ async function loadLive() {
   if (liveBusy) return; liveBusy = true;
   try {
     let rows;
-    if (APP.online) { const r = await gas('list', { pin: APP.pin }); if (!r.ok) { $('#liveStamp').textContent = '⚠ โหลดไม่สำเร็จ'; return; } rows = r.rows || []; }
-    else rows = Object.values(LS.get(KEY.RESULTS, {})).map(x => ({ key: x.key, room: x.room, no: x.no, name: x.name, status: x.status, progress: x.progress || 0, score: x.score, S: x.bd ? x.bd.S.join('/') : '', C: x.bd ? x.bd.C.join('/') : '', X: x.bd ? x.bd.X.join('/') : '', dur: x.dur, violations: x.violations || 0, attempts: x.attempts || 1 }));
+    if (APP.online) { const r = await gas('list', { pin: APP.pin }); if (!r.ok) { $('#liveStamp').textContent = '⚠ โหลดไม่สำเร็จ'; return; } rows = r.rows || []; if (r.minRounds) { if (+r.minRounds !== minRounds()) APP.liveSig = ''; APP.settings.minRounds = +r.minRounds; } }
+    else rows = Object.values(LS.get(KEY.RESULTS, {})).map(x => ({ key: x.key, room: x.room, no: x.no, name: x.name, status: x.status, progress: x.progress || 0, score: x.score, S: x.bd ? x.bd.S.join('/') : '', C: x.bd ? x.bd.C.join('/') : '', X: x.bd ? x.bd.X.join('/') : '', dur: x.dur, violations: x.violations || 0, attempts: x.attempts || 1, history: x.history || (x.status === 'done' && x.score != null ? [x.score] : []) }));
     APP.liveRows = rows;
     $('#liveStamp').textContent = 'อัปเดต ' + new Date().toLocaleTimeString('th-TH');
     renderLive();
   } finally { liveBusy = false; }
 }
+function missionCell(d, n) { return '<span class="mcell ' + (d >= n ? 'ok' : '') + '">' + (d >= n ? '✅ ' : '') + d + '/' + n + '</span>'; }
 function renderLive() {
   const rows = APP.liveRows, fr = $('#fRoom'), cur = fr.value;
   const rs = Array.from(new Set(rows.map(r => r.room).concat(rooms()))).sort((a, b) => String(a).localeCompare(String(b), 'th', { numeric: true }));
@@ -1321,14 +1519,17 @@ function renderLive() {
   const t = $('#fText').value.trim().toLowerCase();
   const list = rows.filter(r => (!cur || r.room === cur) && (!t || String(r.name).toLowerCase().includes(t) || String(r.no) === t))
     .sort((a, b) => String(a.room).localeCompare(String(b.room), 'th', { numeric: true }) || (parseFloat(a.no) || 0) - (parseFloat(b.no) || 0));
-  const done = list.filter(r => r.status === 'done'), sc = done.map(r => +r.score || 0);
-  $('#kDone').textContent = done.length; $('#kDoing').textContent = list.length - done.length;
+  const need = minRounds(), H = r => (Array.isArray(r.history) ? r.history : (r.status === 'done' && r.score !== '' && r.score != null ? [+r.score] : [])).map(Number);
+  const BEST = r => { const h = H(r); return h.length ? Math.max(...h) : null; };
+  const done = list.filter(r => H(r).length), sc = done.map(BEST);
+  $('#kDone').textContent = done.length; $('#kDoing').textContent = list.filter(r => r.status !== 'done').length;
+  $('#kMission').textContent = list.filter(r => H(r).length >= need).length;
   $('#kAvg').textContent = sc.length ? (sc.reduce((a, b) => a + b, 0) / sc.length).toFixed(1) : '–';
   $('#kMax').textContent = sc.length ? Math.max(...sc) + ' / ' + Math.min(...sc) : '–';
   const sig = JSON.stringify(list);
   if (sig === APP.liveSig) return; APP.liveSig = sig;
-  $('#liveBody').innerHTML = list.length ? list.map(r => '<tr class="' + (r.status === 'done' ? 'done' : '') + '"><td>' + esc(r.room) + '</td><td>' + esc(r.no) + '</td><td>' + esc(r.name) + '</td><td>' + (r.status === 'done' ? '✅ ส่งแล้ว' : '✍️ ' + esc(r.progress) + '/' + TOTAL) + '</td><td><b>' + (r.status === 'done' ? esc(r.score) + '/' + TOTAL : '–') + '</b></td><td>' + esc(r.S || '') + '</td><td>' + esc(r.C || '') + '</td><td>' + esc(r.X || '') + '</td><td>' + (r.dur ? fmtTime(r.dur) : '') + '</td><td class="' + (+r.violations ? 'warnc' : '') + '">' + esc(r.violations || 0) + '</td><td>' + esc(r.attempts || 1) + '</td><td><button class="btn danger sm" data-reset="' + esc(r.key) + '">รีเซ็ต</button></td></tr>').join('')
-    : '<tr><td colspan="12" class="muted" style="text-align:center;padding:24px">ยังไม่มีนักเรียนเริ่มทำ</td></tr>';
+  $('#liveBody').innerHTML = list.length ? list.map(r => '<tr class="' + (r.status === 'done' ? 'done' : '') + '"><td>' + esc(r.room) + '</td><td>' + esc(r.no) + '</td><td>' + esc(r.name) + '</td><td>' + missionCell(H(r).length, need) + '</td><td>' + (r.status === 'done' ? '✅ ส่งแล้ว' : '✍️ รอบ ' + esc(r.attempts || 1) + ' · ' + esc(r.progress) + '/' + TOTAL) + '</td><td><b>' + (r.status === 'done' ? esc(r.score) + '/' + TOTAL : '–') + '</b></td><td><b style="color:var(--gold)">' + (BEST(r) == null ? '–' : BEST(r)) + '</b></td><td class="histc">' + H(r).map((v, i) => '<span>R' + (i + 1) + ' ' + v + '</span>').join('') + '</td><td>' + esc(r.S || '') + '</td><td>' + esc(r.C || '') + '</td><td>' + esc(r.X || '') + '</td><td>' + (r.dur ? fmtTime(r.dur) : '') + '</td><td class="' + (+r.violations ? 'warnc' : '') + '">' + esc(r.violations || 0) + '</td><td><button class="btn danger sm" data-reset="' + esc(r.key) + '">รีเซ็ต</button></td></tr>').join('')
+    : '<tr><td colspan="14" class="muted" style="text-align:center;padding:24px">ยังไม่มีนักเรียนเริ่มทำ</td></tr>';
   $$('#liveBody [data-reset]').forEach(b => b.onclick = () => resetRow(b.dataset.reset));
 }
 $('#fRoom').onchange = () => { APP.liveSig = ''; renderLive(); };
@@ -1343,11 +1544,12 @@ async function resetRow(key) {
   toast('✅ รีเซ็ตแล้ว'); APP.liveSig = ''; loadLive();
 }
 $('#csvBtn').onclick = () => {
-  const head = ['ห้อง', 'เลขที่', 'ชื่อ-นามสกุล', 'สถานะ', 'คะแนน', 'เต็ม', 'Simple', 'Continuous', 'Mixed', 'เวลา', 'ออกจากหน้า', 'ครั้งที่'];
+  const head = ['ห้อง', 'เลขที่', 'ชื่อ-นามสกุล', 'ทำแล้ว(รอบ)', 'ครบภารกิจ', 'ประวัติคะแนน', 'ดีสุด', 'สถานะ', 'คะแนนล่าสุด', 'เต็ม', 'Simple', 'Continuous', 'Mixed', 'เวลา', 'ออกจากหน้า'];
+  const need = minRounds(), HH = r => (Array.isArray(r.history) ? r.history : (r.status === 'done' && r.score !== '' && r.score != null ? [+r.score] : [])).map(Number);
   const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
-  const lines = [head.map(q).join(',')].concat(APP.liveRows.map(r => [r.room, r.no, r.name, r.status === 'done' ? 'ส่งแล้ว' : 'กำลังทำ', r.status === 'done' ? r.score : '', TOTAL, r.S, r.C, r.X, r.dur ? fmtTime(r.dur) : '', r.violations || 0, r.attempts || 1].map(q).join(',')));
+  const lines = [head.map(q).join(',')].concat(APP.liveRows.map(r => [r.room, r.no, r.name, HH(r).length, HH(r).length >= need ? 'ครบ' : 'ยังไม่ครบ', HH(r).join(' → '), HH(r).length ? Math.max(...HH(r)) : '', r.status === 'done' ? 'ส่งแล้ว' : 'กำลังทำ', r.status === 'done' ? r.score : '', TOTAL, r.S, r.C, r.X, r.dur ? fmtTime(r.dur) : '', r.violations || 0].map(q).join(',')));
   const blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'pretest_results.csv'; document.body.appendChild(a); a.click(); a.remove();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'perfect_clock_rounds.csv'; document.body.appendChild(a); a.click(); a.remove();
 };
 
 /* roster editor */
@@ -1413,7 +1615,16 @@ $('#rosterSave').onclick = async () => {
 async function loadSettingsUI() {
   if (APP.online) await refreshInit(); else APP.settings = localSettings();
   $('#sOpen').checked = !!APP.settings.examOpen; $('#sRetake').checked = !!APP.settings.allowRetake; $('#sReview').checked = !!APP.settings.showReview;
+  $('#mrVal').textContent = minRounds();
 }
+async function setMinRounds(n) {
+  if (n < 1 || n > 10) return;
+  if (APP.online) { const r = await gas('setSetting', { pin: APP.pin, key: 'minRounds', value: n }); if (!r.ok) return failModal('บันทึกจำนวนรอบไม่สำเร็จ', r.error); }
+  else { const s = LS.get(KEY.SETTINGS, {}); s.minRounds = n; LS.set(KEY.SETTINGS, s); }
+  APP.settings.minRounds = n; $('#mrVal').textContent = n; applyImages(); APP.liveSig = ''; toast('✅ ภารกิจ = ' + n + ' รอบ');
+}
+$('#mrMinus').onclick = () => setMinRounds(minRounds() - 1);
+$('#mrPlus').onclick = () => setMinRounds(minRounds() + 1);
 async function saveSetting(k, v, el) {
   el.disabled = true;
   try {
